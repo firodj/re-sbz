@@ -1,5 +1,8 @@
 import os
 from io import BytesIO
+import sys
+from pathlib import Path
+
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -179,4 +182,23 @@ def unpack(path, s_dir):
 if __name__ == '__main__':
     appdir = os.getenv('SBZ_APPDIR')
     print(f"SBZ_APPDIR={appdir}")
-    unpack(os.path.join(appdir, 'data', 'sb02_04.pp'), os.path.join(appdir, 'out'))
+
+    if len(sys.argv) > 1:
+        ppname = sys.argv[1]
+
+        ppfile = os.path.join(appdir, 'data', ppname)
+        if os.path.isfile(ppfile):
+
+            unpack(ppfile, os.path.join(appdir, 'out'))
+        
+        else:
+            print(f"ERROR: file {ppfile} not found")
+            os.exit(1)
+    else:
+        directory = Path(os.path.join(appdir, 'data'))  # "." means current directory
+        print(directory)
+        # Find all files ending with .pp
+        pp_files = sorted(list(directory.glob("*.pp")))
+        for file in pp_files:
+            print(file.name)
+

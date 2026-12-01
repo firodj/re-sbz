@@ -198,7 +198,7 @@ namespace sbz {
 			return {};
 		}
 
-#if 1
+#if 0
 		path = path + "../out/";
 #endif
 
@@ -228,18 +228,18 @@ namespace sbz {
 			}
 		}
 
-		if (_stricmp(".bmp", fileext.c_str()) == 0) {
+		if ((_stricmp(".bmp", fileext.c_str()) == 0) || (_stricmp(".tga", fileext.c_str()) == 0)) {
 			std::string try_path = ppdir_str + "/" + try_filename + ".webp";
 			if (fileExists(try_path)) {
 				filename = try_filename;
-				fileext = ".tga"; // convert on the fly as TGA data
+				fileext = ".tga"; // load from WEBP then convert to TGA data
 				return 2;
 			}
 
 			try_path = ppdir_str + "/" + try_filename + ".png";
 			if (fileExists(try_path)) {
 				filename = try_filename;
-				fileext = ".tga"; // convert on the fly as TGA data
+				fileext = ".tga"; // load from PNG then convert to TGA data
 				return 3;
 			}
 		}
@@ -307,7 +307,10 @@ namespace sbz {
 
 		int swapped = swapFile(pStrSubFile, try_filename, try_fileext);
 
-		if (subFileReadToTGA(try_filename, try_fileext, ppData, pSize, swapped)) {
+		if (swapped == 1) {
+			filename = try_filename;
+			fileext = try_fileext;
+		} else if (subFileReadToTGA(try_filename, try_fileext, ppData, pSize, swapped)) {
 			if (swapped) {
 				std::string subFileName = try_filename + try_fileext;
 				CString__SetStringOrByResourceID(pStrSubFile, subFileName.c_str());

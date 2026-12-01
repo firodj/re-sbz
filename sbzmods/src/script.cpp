@@ -1,4 +1,5 @@
 #include "pch.h"
+#include "defer.h"
 
 #include <iostream>
 #include <type_traits>
@@ -36,23 +37,11 @@ namespace sbz {
 	void(__thiscall* CString__SetStringOrByResID_402C50)(CString* This, const char* Str) = reinterpret_cast<void(__thiscall* )(CString* This, const  char* Str)>(0x402C50);
 	void(__thiscall* CString__Destructor1)(CString* This) = reinterpret_cast<void(__thiscall*)(CString* This)>(0x62EC00);
 
-	class Text : public CString {
-	public:
-		Text() = default; // Keep the default constructor
+	bool (_cdecl*CSDT_Struct__LoadParseTXT_43FF80)(CSDTScript* pSDTstruct, CString strScriptName) =
+		reinterpret_cast<bool (_cdecl*)(CSDTScript* pSDTstruct, CString strScriptName)>(0x43FF80);
 
-		// Disallow copy constructor
-		Text(const Text&) = delete;
-
-		// Disallow copy assignment operator
-		Text& operator=(const Text&) = delete;
-
-		Text(const char* txt) {
-			CString__SetStringOrByResID_402C50(this, txt);
-		}
-		~Text() {
-			CString__Destructor1(this);
-		}
-	};
+	static bool config_WriteScriptTXT = true;
+	static bool config_ReadScriptTXT = true;
 
 	bool __cdecl hookISE_ScriptFileOpen_42D420(
 		CSDTScript* pSDTScript,
@@ -61,35 +50,48 @@ namespace sbz {
 		char nFmtType,
 		CString* strSubFileName)
 	{
-		bool v6; // [esp+3h] [ebp-9h]
+		bool ret; // [esp+3h] [ebp-9h]
 		BYTE *lpMem; // [esp+4h] [ebp-8h]
 		int nMemSize_v8; // [esp+8h] [ebp-4h] BYREF
+
+		DebugLog("[SDT] Ask to Open from %s %s\n", strPPFileName->pszData, strSubFileName->pszData);
+		const auto &defer_fclose = ext::defer([&strSubFileName] { CString__Destructor1(strSubFileName); });
+
+
+		PPRedirect ppRedirect(strPPFileName);
+		std::string filename, fileext;
+		ppRedirect.getSubFile(strSubFileName, filename, fileext);
+		std::string outTxt = ppRedirect.getPPFolder() + "/" + filename + ".decoded.txt";
+
+		bool hasDecoded = ppRedirect.fileExists(outTxt);
+		
+		if (config_ReadScriptTXT && hasDecoded) {
+			CString strOut;
+			CString__SetStringOrByResID_402C50(&strOut, outTxt.c_str());
+			ret = CSDT_Struct__LoadParseTXT_43FF80(pSDTScript, strOut);
+			DebugLog("[SDT] Load from %s, ret = %d\n", strOut.pszData, ret);
+			if (ret) return ret;
+		}
 
 		nMemSize_v8 = 0;
 		lpMem = (BYTE *)LoadSubFile_695220((DWORD *)&nMemSize_v8, strPPFileName, packFmtSec, nFmtType, strSubFileName);
 		if ( lpMem )
 		{
-			v6 = ParseSDTFile_42D4A0(pSDTScript, lpMem, nMemSize_v8);
+			ret = ParseSDTFile_42D4A0(pSDTScript, lpMem, nMemSize_v8);
 			MemFree_71A030(lpMem);
 
-			DebugLog("[SDT] Load from %s %s\n", strPPFileName->pszData, strSubFileName->pszData);
-			PPRedirect ppRedirect(strPPFileName);
-			std::string filename, fileext;
-			ppRedirect.getSubFile(strSubFileName, filename, fileext);
-			std::string outTxt = ppRedirect.getPPFolder() + "/" + filename + ".decoded.txt";
-			if (!ppRedirect.fileExists(outTxt)) {
-				Text strOut(outTxt.c_str());
+			if (config_WriteScriptTXT && ret && !hasDecoded) {
+				CString strOut;
+				CString__SetStringOrByResID_402C50(&strOut, outTxt.c_str());
 				bool ret = CSDTScript__WriteToTXT_440480(pSDTScript, strOut);
 				DebugLog("[SDT] Write to %s, ret = %d\n", strOut.pszData, ret);
 			}
 
-			return v6;
+			return ret;
 		}
-		else
-		{
-			LogPrintF_416630(2u, 1, 0, "ISE: ScriptFileOpenError");
-			return 0;
-		}
+		
+		LogPrintF_416630(2u, 1, 0, "ISE: ScriptFileOpenError");
+		return 0;
 	}
 
 

@@ -32,6 +32,7 @@
     <ClInclude Include="script.hpp">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="defer.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="src">

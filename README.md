@@ -45,15 +45,32 @@ Auto rename the func name `tod_` prefix instead `sub_` for vmethods, in vtable d
 
 Update `hnhmods/CURRENT.md` to reach `hnhmods/GOALS.md`.
 
-# Notes
-
-Done! Renamed sub_695F00 → EnsureTrailingSlash.
-
 # IDA Plugin
 
 * https://github.com/herosi/PyClassInformer (better than his IDA_ClassInformer)
 * https://github.com/mrexodia/ida-pro-mcp (IDA MCP Server)
 * https://github.com/oopsmishap/HexRaysPyTools (Structure Builder)
+
+## Variable Name Encoding Notes
+
+```
+O 0
+I 1
+Z 2
+W 3
+H 4
+S 5
+G 6
+V 7
+R 8
+P 9
+A
+B
+C
+D
+E
+F
+```
 
 # Formats
 * https://github.com/Techokami/noesis-plugins-official

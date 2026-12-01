@@ -237,7 +237,7 @@ namespace sbz {
 
   struct CString
   {
-    char* pszData;
+    const char* pszData;
   };
 
   struct CStructImage_5C;

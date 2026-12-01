@@ -67,3 +67,7 @@ data/base.pp
 data/sb00_00.pp
 cw_push_%02d_00.lst
 scale_%02d_00.lst
+
+# Downloads
+
+https://www.anime-sharing.com/threads/hf-patches.166339/#post-1161090

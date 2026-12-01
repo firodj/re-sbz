@@ -9,3 +9,10 @@
 3. create CIS_ScrPlayer at SBScriptScene::Init_54A740
 4. All .txt replaced into .sdt
 5. CIS_ScrPlayer::LoadAsSDT_4442C0
+
+## Old way to Debug
+
+```
+$(SolutionDir)\SB3ImGuiHook\$(Configuration)\Injector2 $(Configuration) $(Platform).exe
+-dll "$(TargetPath)" -exe "$(APPEXE)"
+```
