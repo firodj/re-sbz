@@ -1,7 +1,7 @@
-#include "src/dx7.hpp"
+#include "src/core/dx7.hpp"
 
 #include "console.hpp"
-#include "src/shared.hpp"
+#include "src/core/shared.hpp"
 
 #include "hnh_intern.hpp"
 

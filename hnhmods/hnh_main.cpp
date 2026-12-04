@@ -19,7 +19,7 @@
 #define HNHMAIN
 
 #include "../d3dx/ida_defs.hpp"
-#include "src/shared.hpp"
+#include "src/core/shared.hpp"
 #undef HNHMAIN
 
 
