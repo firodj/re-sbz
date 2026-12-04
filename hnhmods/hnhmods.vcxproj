@@ -225,7 +225,6 @@
     <ClInclude Include="src\core\hnh_hook.hpp" />
     <ClInclude Include="src\core\shared.hpp" />
     <ClInclude Include="src\core\struct.hpp" />
-    <ClInclude Include="user32hook.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -262,6 +261,7 @@
     </ClCompile>
     <ClCompile Include="src\scene\GameCustomLoop.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='DebugBinDX7|Win32'">NotUsing</PrecompiledHeader>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="src\audio\DSErrToString_423CE7.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
@@ -387,7 +387,6 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='DebugBinDX7|Win32'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="user32hook.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SB3ImGuiHook\Universal-ImGui-Hook.vcxproj">

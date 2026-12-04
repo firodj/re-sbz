@@ -13,7 +13,7 @@
 #include "hnh_header.hpp"
 #include "hnh_intern.hpp"
 #include "util.hpp"
-#include "user32hook.hpp"
+#include "user32/user32hook.hpp"
 #include "imgui_internal.h"
 
 #define HNHMAIN

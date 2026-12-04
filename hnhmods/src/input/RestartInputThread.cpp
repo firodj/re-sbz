@@ -5,7 +5,7 @@
 #include "../core/shared.hpp"
 #include "../core/hnh_hook.hpp"
 
-#include "../hnh_header.hpp"
+#include "hnh_header.hpp"
 
 // === GLOBAL VARIABLES ===
 

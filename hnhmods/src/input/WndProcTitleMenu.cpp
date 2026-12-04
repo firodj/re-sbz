@@ -18,6 +18,8 @@ BOOL &g_bTitleMenuConfigScreen_518CC4 = *(BOOL *)0x518CC4; // WRITABLE
 int &g_nTitleMenuHotToggleRow_4B3490 = *(int *)0x4B3490; // WRITABLE
 int      &g_nBMPCounts_518388 = *(int*)0x518388;
 
+CBMPFile* g_pbmpDdx = nullptr;
+
 #else
 
 CBMPFile *g_pbmpDd;
@@ -739,7 +741,9 @@ static int TitleMenu_OnCreate(HWND hWnd)
     { "DD_BT.bmp", &g_pbmpDdBt },
     { "DD2.bmp", &g_pbmpDd2 },
     { "DD_BT3.bmp", &g_pbmpDdBt3 },
+#ifndef _USRDLL
     { "DDX.bmp", &g_pbmpDdx },
+#endif
   };
 
   g_hFontTitleMenu_518CCC = CreateFontA(14, 7, 0, 0, 400, 0, 0, 0, 0x80u, 0, 0, 2u, 0x30u,

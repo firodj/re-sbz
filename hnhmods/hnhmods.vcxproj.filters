@@ -4,115 +4,114 @@
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="hnh_main.cpp" />
-    <ClCompile Include="user32hook.cpp" />
-    <ClCompile Include="src\MemAlloc_40DEF7.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\WinMain_485CE0.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\WndProcCheckSystem_485FC2.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\CheckInstalledDirRoot_4869A7.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SetFogEnable_40DFB0.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\CDROM_VerifyDiscSignature_485C50.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\DSErrToString_423CE7.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\dx7.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\struct.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\CHanaObj__Free_40C1E4.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\CheckRunGame_4863C8.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\ShowTitleMenu.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\CHanaObj__NewFrameT3EC_S354.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\WndProcTitleMenu.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\GameMainLoop_47F013.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\RestartInputThread.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\LoadSoundEffects_47EB7F.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\InGameMenu_4799E2.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\MenuCharSelect.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SystemMenu_4655AB.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\ParseExecStr_487D89.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\RunModeSelectScreen.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\PlayOdsDialogueScene_477F90.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\PlayScreenFade.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\ParseODFContent_441A5D.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\ParseODS_483932.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\ProcessFrame_40600C.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\PlayExploring_45BCAE.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SetupHeroEntry_4593E0.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\PlayHunting_44C38D.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\PlayAssault_4703AE.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\PlayCutInScene_46A76F.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\PlayTugOfWar_45460A.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\PlayVideoWith3DAudio_4791A3.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
     <ClCompile Include="exemain.cpp" />
-    <ClCompile Include="src\hnh_hook.cpp">
-      <Filter>src</Filter>
+    <ClCompile Include="src\audio\DSErrToString_423CE7.cpp">
+      <Filter>src\audio</Filter>
     </ClCompile>
-    <ClCompile Include="src\GameCustomLoop.cpp">
-      <Filter>src</Filter>
+    <ClCompile Include="src\audio\LoadSoundEffects_47EB7F.cpp">
+      <Filter>src\audio</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\dx7.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\hnh_hook.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\struct.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\WinMain_485CE0.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\input\RestartInputThread.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\input\WndProcCheckSystem_485FC2.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\input\WndProcTitleMenu.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\rendering\CHanaObj__Free_40C1E4.cpp">
+      <Filter>src\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\rendering\CHanaObj__NewFrameT3EC_S354.cpp">
+      <Filter>src\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\rendering\MemAlloc_40DEF7.cpp">
+      <Filter>src\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\rendering\PlayScreenFade.cpp">
+      <Filter>src\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\rendering\ProcessFrame_40600C.cpp">
+      <Filter>src\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\rendering\SetFogEnable_40DFB0.cpp">
+      <Filter>src\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resource\CDROM_VerifyDiscSignature_485C50.cpp">
+      <Filter>src\resource</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resource\CheckRunGame_4863C8.cpp">
+      <Filter>src\resource</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resource\CheckInstalledDirRoot_4869A7.cpp">
+      <Filter>src\resource</Filter>
+    </ClCompile>
+    <ClCompile Include="src\script\ParseExecStr_487D89.cpp">
+      <Filter>src\script</Filter>
+    </ClCompile>
+    <ClCompile Include="src\script\ParseODFContent_441A5D.cpp">
+      <Filter>src\script</Filter>
+    </ClCompile>
+    <ClCompile Include="src\script\ParseODS_483932.cpp">
+      <Filter>src\script</Filter>
+    </ClCompile>
+    <ClCompile Include="src\video\PlayVideoWith3DAudio_4791A3.cpp">
+      <Filter>src\video</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\InGameMenu_4799E2.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\MenuCharSelect.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\RunModeSelectScreen.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\ShowTitleMenu.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\SystemMenu_4655AB.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\GameCustomLoop.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\GameMainLoop_47F013.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\PlayAssault_4703AE.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\PlayCutInScene_46A76F.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\PlayExploring_45BCAE.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\PlayHunting_44C38D.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\PlayOdsDialogueScene_477F90.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\PlayTugOfWar_45460A.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\SetupHeroEntry_4593E0.cpp">
+      <Filter>src\scene</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -120,23 +119,22 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="hnh_header.hpp" />
     <ClInclude Include="hnh_intern.hpp" />
-    <ClInclude Include="user32hook.hpp" />
-    <ClInclude Include="src\shared.hpp">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\dx7.hpp">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\struct.hpp">
-      <Filter>src</Filter>
-    </ClInclude>
     <ClInclude Include="..\d3dx\ida_defs.hpp">
       <Filter>src</Filter>
     </ClInclude>
-    <ClInclude Include="src\hnh_hook.hpp">
-      <Filter>src</Filter>
-    </ClInclude>
     <ClInclude Include="resource.h" />
+    <ClInclude Include="src\core\dx7.hpp">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\hnh_hook.hpp">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\shared.hpp">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\struct.hpp">
+      <Filter>src\core</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="src">
@@ -144,6 +142,33 @@
     </Filter>
     <Filter Include="docs">
       <UniqueIdentifier>{b8e847b3-4635-411d-a4a1-b373497bc5b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\audio">
+      <UniqueIdentifier>{86cfca31-4c12-4e3f-85cd-b53c3951f269}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core">
+      <UniqueIdentifier>{7e8c3d9a-7dfd-4f1e-bac0-950f1eefa96a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\input">
+      <UniqueIdentifier>{3fa62ebd-0ebc-47f8-b903-728e4d65f29f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\resource">
+      <UniqueIdentifier>{c09f7104-9346-40d9-99c9-eeec86a40199}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\rendering">
+      <UniqueIdentifier>{edd79df9-8526-490d-b71a-a341ab37184d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\scene">
+      <UniqueIdentifier>{cff97077-c036-4466-8a2b-7d5508d059b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\script">
+      <UniqueIdentifier>{65bd1444-98b2-427a-986c-ccbdcf7a6aa7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ui">
+      <UniqueIdentifier>{e44c28ef-bf8b-4e18-85d3-8816abd390bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\video">
+      <UniqueIdentifier>{3cb9e102-3937-4ff1-9661-9e4d6071911a}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
