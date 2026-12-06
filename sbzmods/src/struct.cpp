@@ -72,6 +72,7 @@ namespace sbz {
       { ESBZScene::SP_MAP_SEL_SCENE,   "SP_MAP_SEL_SCENE" },
       { ESBZScene::SP_EMERGENCY_SCENE, "SP_EMERGENCY_SCENE" },
       { ESBZScene::CUSTOM_SCENE,       "CUSTOM_SCENE" },
+      { ESBZScene::TEST_SCENE,         "TEST_SCENE" },
       { ESBZScene::COL_TEST_SCENE,     "COL_TEST_SCENE" },
       { ESBZScene::DATE_TEST_SCENE,    "DATE_TEST_SCENE" },
       { ESBZScene::TEST_PARENT_SCENE,  "TEST_PARENT_SCENE" },
@@ -102,4 +103,5 @@ namespace sbz {
     }
   }
 
+  extern CSBZGlobal (&g_SBZGlobal) = *(CSBZGlobal*)0x880680;
 }

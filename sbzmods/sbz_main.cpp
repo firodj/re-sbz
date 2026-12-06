@@ -13,7 +13,7 @@
 #include "src/struct.hpp"
 #include "src/pack.hpp"
 
-sbz::CSBZGlobal (&g_SBZGlobal) = *(sbz::CSBZGlobal*)0x880680;
+
 
 typedef std::add_pointer_t<int WINAPI(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd)> WinMainFn;
 
@@ -106,7 +106,7 @@ bool SBZCustomRender(const char* window_name)
 			sbz::CSceneEntry* pSceneEntry;
 			int nChildCount;
 
-			sbz::CSceneStack &sceneStack = g_SBZGlobal.sceneStack_1A8;
+			sbz::CSceneStack &sceneStack = sbz::g_SBZGlobal.sceneStack_1A8;
 			int nTopIdx = 0;
 			if (sceneStack.nCount > 0) {
 				nTopIdx = sceneStack.nTopIdx;
@@ -210,7 +210,7 @@ bool SBZCustomRender(const char* window_name)
 		sbz::CSceneEntry* pSceneEntry;
 		int nChildCount;
 
-		sbz::CSceneStack &sceneStack = g_SBZGlobal.sceneStack_1A8;
+		sbz::CSceneStack &sceneStack = sbz::g_SBZGlobal.sceneStack_1A8;
 		int nTopIdx = 0;
 		if (sceneStack.nCount > 0) {
 			nTopIdx = sceneStack.nTopIdx;

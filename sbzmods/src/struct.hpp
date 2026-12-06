@@ -41,6 +41,7 @@ namespace sbz {
     SP_CHA_SEL_SCENE = 28,
     SP_MAP_SEL_SCENE = 29,
     SP_EMERGENCY_SCENE = 30,
+    TEST_SCENE = 999,
     COL_TEST_SCENE = 1000,
     DATE_TEST_SCENE = 1001,
     TEST_PARENT_SCENE = 1002,
@@ -487,4 +488,5 @@ namespace sbz {
 
   void EnumerateScenes(EnumerateSceneCb callback);
 
+  extern CSBZGlobal &g_SBZGlobal;
 };
