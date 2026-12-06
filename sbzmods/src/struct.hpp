@@ -489,4 +489,5 @@ namespace sbz {
   void EnumerateScenes(EnumerateSceneCb callback);
 
   extern CSBZGlobal &g_SBZGlobal;
+  extern int &g_nTestSceneMode_86EA5C;
 };

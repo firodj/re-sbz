@@ -4,6 +4,7 @@
 #include <type_traits>
 #include <fstream>
 #include <cinttypes>
+#include <algorithm>
 
 #include "console.hpp"
 #include "globals.hpp"
@@ -12,8 +13,6 @@
 #include "sbz_intern.hpp"
 #include "src/struct.hpp"
 #include "src/pack.hpp"
-
-
 
 typedef std::add_pointer_t<int WINAPI(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd)> WinMainFn;
 
@@ -61,11 +60,16 @@ bool CheckIsSBZ() {
 
 	return false;
 }
+
+// Declaration of register_ function.
 namespace sbz {
 	void register_Pack();
 	void register_Script();
+	void register_Scene();
 }
+
 HANDLE g_hStartEvent = NULL;
+
 void InitSBZ()
 {
 	g_hStartEvent = CreateEvent(NULL, TRUE, FALSE, NULL);
@@ -76,6 +80,7 @@ void InitSBZ()
 
 	sbz::register_Pack();
 	sbz::register_Script();
+	sbz::register_Scene();
 
 	DebugLog("[HNH] All hooking done !\n");
 	if (g_hStartEvent)
@@ -115,7 +120,9 @@ bool SBZCustomRender(const char* window_name)
 			nChildCount = pSceneEntry->nChildCount;
 
 
-			ImGui::Text("Press <INSERT> to toggle menu.");
+			ImGui::Text("<INSERT> : menu. <HOME> : menu-input");
+
+			//g_nTestSceneMode_86EA5C
 
 			ImGui::Text("sceneStack.nCount = %d", sceneStack.nCount);
 			ImGui::Text("nTopIdx = %d", nTopIdx);
@@ -155,21 +162,11 @@ bool SBZCustomRender(const char* window_name)
 				}
 
 				if (ImGui::InputInt("Scene State", &scene_state)) {
-					if (scene_state < 1) {
-						scene_state = 1;
-					}
-					else if (scene_state > 3) {
-						scene_state = 3;
-					}
+					scene_state = std::clamp(scene_state, 1, 3);
 				}
 
 				if (ImGui::InputInt("Scene Transition", &scene_transistion)) {
-					if (scene_state < 0) {
-						scene_state = 0;
-					}
-					else if (scene_state > 16) {
-						scene_state = 16;
-					}
+					scene_transistion = std::clamp(scene_transistion, 0, 16);
 				}
 
 				if (ImGui::BeginCombo("Scene Select", std::string(SceneToString(current_scene_id)).c_str()))
@@ -192,6 +189,10 @@ bool SBZCustomRender(const char* window_name)
 							return true; // return false to stop early
 						});
 					ImGui::EndCombo();
+				}
+
+				if (ImGui::InputInt("Test Mode", &sbz::g_nTestSceneMode_86EA5C)) {
+					sbz::g_nTestSceneMode_86EA5C = std::clamp(sbz::g_nTestSceneMode_86EA5C, 0, 0xC);
 				}
 
 				if (ImGui::Button("Jump")) {

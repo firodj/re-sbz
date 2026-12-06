@@ -104,4 +104,5 @@ namespace sbz {
   }
 
   extern CSBZGlobal (&g_SBZGlobal) = *(CSBZGlobal*)0x880680;
+  extern int(&g_nTestSceneMode_86EA5C) = *(int*)0x86EA5C;
 }
