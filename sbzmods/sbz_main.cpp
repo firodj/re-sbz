@@ -66,6 +66,7 @@ namespace sbz {
 	void register_Pack();
 	void register_Script();
 	void register_Scene();
+	void register_LogoScene();
 }
 
 HANDLE g_hStartEvent = NULL;
@@ -81,6 +82,7 @@ void InitSBZ()
 	sbz::register_Pack();
 	sbz::register_Script();
 	sbz::register_Scene();
+	sbz::register_LogoScene();
 
 	DebugLog("[HNH] All hooking done !\n");
 	if (g_hStartEvent)

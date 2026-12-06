@@ -34,6 +34,8 @@ namespace sbz {
     static_assert(sizeof(CGameData) == 0xCD0C, "CGameData size mismatch");
     // TODO: CPackItem
     // TODO: CPack
+    static_assert(sizeof(SBLogoScene) == 0x3C, "SBLogoScene size mismatch");
+    static_assert(sizeof(CVectorT4) == 0x10, "CVectorT4 size mismatch");
   }
 
   const std::map<ESBZScene, std::string_view>& GetSceneMap()

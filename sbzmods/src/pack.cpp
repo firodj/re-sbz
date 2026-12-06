@@ -160,9 +160,6 @@ namespace sbz {
 
 	CString*(__thiscall* CString__SetStringOrByResourceID)(CString*, const char*) = reinterpret_cast<CString*(__thiscall*)(CString *, const char *)>(0x403610);
 	LPVOID(__cdecl*MemAllocate_719FA0)(SIZE_T dwBytes) = reinterpret_cast<LPVOID(__cdecl*)(SIZE_T)>(0x719FA0);
-	char(__cdecl* InitScene_4951A0)(ESBZScene nNextSceneID, unsigned __int8 nStackOp, unsigned __int8 nSceneState, unsigned __int8 nTransition, int nFadeInMs, int nFadeOutMs)
-		= reinterpret_cast<char (__cdecl*)(ESBZScene nNextSceneID, unsigned __int8 nStackOp, unsigned __int8 nSceneState, unsigned __int8 nTransition, int nFadeInMs, int nFadeOutMs)
-		>(0x4951A0);
 
 	// ---
 	PPRedirect::PPRedirect(CString* pStrPPFile) {

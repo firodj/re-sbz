@@ -46,6 +46,22 @@ namespace sbz {
   extern CSBZGlobal*(__cdecl* GetSBZGlobal_4052B0)(int nUnused) =
       reinterpret_cast<CSBZGlobal*(__cdecl*)(int)>(0x4052B0);
 
+  char(__cdecl* InitScene_4951A0)(
+    ESBZScene nNextSceneID,
+    unsigned __int8 nStackOp,
+    unsigned __int8 nSceneState,
+    unsigned __int8 nTransition,
+    int nFadeInMs,
+    int nFadeOutMs)
+    = reinterpret_cast<char(__cdecl*)(
+      ESBZScene nNextSceneID,
+      unsigned __int8 nStackOp,
+      unsigned __int8 nSceneState,
+      unsigned __int8 nTransition,
+      int nFadeInMs,
+      int nFadeOutMs)
+  >(0x4951A0);
+
   // Stores nLoadSceneMode_88E4, read by SBLoadScene to pick the save/load UI
   // variant (LOAD0 -> 0, LOAD2 -> 1, LOAD1 -> 2).
   extern void(__thiscall* CSB_GameInfo__SetLoadSceneMode_4981B0)(CSB_GameInfo* pGameInfo, char nMode) =

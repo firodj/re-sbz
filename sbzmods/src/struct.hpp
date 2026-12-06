@@ -48,10 +48,15 @@ namespace sbz {
     TEST_PLAY_SCENE = 1003,
     TEST_TTY_SCENE = 1004,
     TOOL_SCENE = 1005,
-
-
   };
 
+  enum EInputState
+  {
+    InputState_IDLE = 0x0,
+    InputState_HOLD = 0x1,
+    InputState_RELEASE = 0x2,
+    InputState_TRIGGER = 0x3,
+  };
 
   struct CSBZGlobal;
 
@@ -235,10 +240,22 @@ namespace sbz {
     FLOAT y;
   } D2D_POINT_2F;
 
+  struct CVectorT4
+  {
+    int _Alval;
+    void *pFirst;
+    void *pLast;
+    void *pEnd;
+  };
 
   struct CString
   {
     const char* pszData;
+  };
+
+  struct CInteger
+  {
+    int num;
   };
 
   struct CStructImage_5C;
@@ -418,8 +435,9 @@ namespace sbz {
     SBSpMapSelScene* pSBSpMapSelScene_650;
     CSBSPEmergency* pSBSpEmergencyScene_654;
     float fFPS_D60C;
-    float fDeltaMs_D610;
-    int field_660;
+    int nDeltaMs_D610;
+    WORD wGpuCaps_660;                  // Assigned at 0x6428BD
+    char _gap662[2];
     CSceneRenderMgr pSceneRenderMgr;
     CDXSoundManager* pDXSoundMgr;
     CMouseState* pMouseState0;
@@ -478,6 +496,33 @@ namespace sbz {
     CDlgCtrl* pDlgCtrl_19CD0;
   };
 
+  struct ISBLogoSceneVtbl
+  {
+    void (__fastcall *SBLogoScene__Destroy_544C90)(SBLogoScene *This, int edx, char);
+  };
+
+  struct SBLogoScene
+  {
+
+    ISBLogoSceneVtbl *lpVtbl;
+    CStructImage2D_80 *spriteLogos_4[2];
+    int nTimeMs_C;
+    char bSoundLoaded_10;
+    char field_11;
+    char _gap12[2];
+    CSBZGlobal *pGlobal;
+    CGameData *pGameData;
+    CSBGameCore *pGameCore1;
+    CSBGameCore *pGameCore2;
+    CSceneRenderMgr *pSceneRenderMgr;
+    CMouseState *pMouseState0;
+    CSB_CameraBase *pCameraBase;
+    CSB_Key *pKey;
+    CSB_Path *pPath;
+    CSB_Sound *pSound;
+  };
+
+
 #pragma pack(pop)
 
   void AssertStructSize();
@@ -490,4 +535,13 @@ namespace sbz {
 
   extern CSBZGlobal &g_SBZGlobal;
   extern int &g_nTestSceneMode_86EA5C;
+
+  extern char(__cdecl*InitScene_4951A0)(
+    ESBZScene nNextSceneID,
+    unsigned __int8 nStackOp,
+    unsigned __int8 nSceneState,
+    unsigned __int8 nTransition,
+    int nFadeInMs,
+    int nFadeOutMs);
+  
 };
