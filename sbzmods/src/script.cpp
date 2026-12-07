@@ -26,16 +26,16 @@ namespace sbz {
 		reinterpret_cast<LPBYTE(__cdecl*)(DWORD* pOutSize, CString* pstrFileName, CPackFormatSecret* pPackFmtSec, char nFmtType, CString* pstrSubFileName)>(0x695220);
 	
 	void(__cdecl*MemFree_71A030)(void* lpMem) = reinterpret_cast<void(__cdecl*)(void* lpMem)>(0x71A030);
-
 	bool (*LogPrintF_416630)(char nSeverity, char nLevel, bool bLogging, const char* Format, ...) =
 		reinterpret_cast<bool(*)(char nSeverity_a1, char nLevel, bool bLogging, const char *Format, ...)>(0x416630);
+	void(__thiscall* CString__SetStringOrByResID_402C50)(CString* This, const char* Str) = reinterpret_cast<void(__thiscall* )(CString* This, const  char* Str)>(0x402C50);
+	void(__thiscall* CString__Destructor1)(CString* This) = reinterpret_cast<void(__thiscall*)(CString* This)>(0x62EC00);
 
 	bool (*CSDTScript__WriteToSDT_42D960)(CSDTScript* pSDTScript, CString strFilename) =
 		reinterpret_cast<bool(*)(CSDTScript *pSDTScript, CString strFilename)>(0x42D960);
 	bool (*CSDTScript__WriteToTXT_440480)(CSDTScript* pSDTScript, CString strFileName) =
 		reinterpret_cast<bool (*)(CSDTScript* pSDTScript, CString strFileName)>(0x440480);
-	void(__thiscall* CString__SetStringOrByResID_402C50)(CString* This, const char* Str) = reinterpret_cast<void(__thiscall* )(CString* This, const  char* Str)>(0x402C50);
-	void(__thiscall* CString__Destructor1)(CString* This) = reinterpret_cast<void(__thiscall*)(CString* This)>(0x62EC00);
+	
 
 	bool (_cdecl*CSDT_Struct__LoadParseTXT_43FF80)(CSDTScript* pSDTstruct, CString strScriptName) =
 		reinterpret_cast<bool (_cdecl*)(CSDTScript* pSDTstruct, CString strScriptName)>(0x43FF80);

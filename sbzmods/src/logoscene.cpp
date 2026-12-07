@@ -36,6 +36,35 @@ namespace sbz {
     reinterpret_cast< void(__thiscall*)(CVectorT4* This)>(0x66F590);
   void(__cdecl* DrawImage2D)(CStructImage2D_80* pImage2D) =
     reinterpret_cast<void(__cdecl *)(CStructImage2D_80 * pImage2D)>(0x707E90);
+  CStructImage2D_80* (__cdecl* CStructImage2D_80__InitImage2D_707340)(float nWidth_a1, float nHeight_a2, float fTexScale, char bIsTGA) =
+    reinterpret_cast< CStructImage2D_80* (__cdecl*)(float nWidth_a1, float nHeight_a2, float fTexScale, char bIsTGA)>(0x707340);
+  void(__cdecl* UpdateSpriteQuadVB_707570)(CStructImage2D_80* pSprite_a1) =
+    reinterpret_cast<void(__cdecl*)(CStructImage2D_80* pSprite_a1)>(0x707570);
+  char* (*CSB_Path__AppendFileNameFormat)(CSB_Path* pPath, char* pOut, unsigned int nSize, const char* Format, ...) =
+    reinterpret_cast<char * (*)(CSB_Path *pPath, char *pOut, unsigned int nSize, const char *Format, ...)>(0x49AF40);
+  char* (*CSB_Path__AppendFormat2)(CSB_Path* This, char* pOut, unsigned int nSize, const char* Format, ...) =
+    reinterpret_cast<char* (*)(CSB_Path* This, char* pOut, unsigned int nSize, const char* Format, ...)>(0x49B080);
+
+  CStructImage2D_80* (__cdecl* CreateTexFromFileImage_707100)(CString* strPPFileName_a1, CPackFormatSecret* packFmtSec_a2, char nType_a3, CString* strSubFile_a4, float nWidth_a5, float nHeight_a6, float fScale_a7) =
+    reinterpret_cast<CStructImage2D_80* (__cdecl*)(CString* strPPFileName_a1, CPackFormatSecret* packFmtSec_a2, char nType_a3, CString* strSubFile_a4, float nWidth_a5, float nHeight_a6, float fScale_a7)
+    >(0x707100);
+  void(__cdecl* SetupSceneFog_6F3330)(CSceneRenderMgr* pSceneRenderMgr) =
+    reinterpret_cast<void(__cdecl*)(CSceneRenderMgr* pSceneRenderMgr)>(0x6F3330);
+
+  HRESULT(__cdecl*SetFogEnable_6F32A0)(DWORD value_a1) =
+    reinterpret_cast<HRESULT(__cdecl*)(DWORD value_a1)>(0x6F32A0);
+  void (*Do3D_6FA2A0)(CSceneRenderMgr* pRenderMgr, float deltaMs, char a4, char a5) =
+    reinterpret_cast<void (*)(CSceneRenderMgr* pRenderMgr, float deltaMs, char a4, char a5)>(0x6FA2A0);
+  void (*UpdateTimeDelta_709820)() =
+    reinterpret_cast<void (*)()>(0x709820);
+  int (__cdecl *GetTimeComulative_709940)()
+    = reinterpret_cast<int (__cdecl*)()>(0x709940);
+  void (__cdecl *UpdateFrameTiming_696220)(float *pOutFPS, int *pOutDeltaMs, int dwCurrentTime)
+    = reinterpret_cast<void (__cdecl*)(float *pOutFPS, int *pOutDeltaMs, int dwCurrentTime)>(0x696220);
+  void (__cdecl *DebugPrintSource_416940)(const char *SourceFilePath, int nLineNo)
+    = reinterpret_cast<void (__cdecl*)(const char *SourceFilePath, int nLineNo)>(0x416940);
+  void (__cdecl *ShowErrors_416810)(int, const char*, char *, char *)
+    = reinterpret_cast<void (__cdecl*)(int, const char*, char *, char *)>(0x416810);
 
   char __fastcall hook_SBLogoScene__DoMainScene_5448F0(SBLogoScene* This, int edx)
   {
@@ -87,10 +116,77 @@ namespace sbz {
     return 1;
   }
 
+  char __fastcall hook_SBLogoScene__Init_544540(SBLogoScene *This, int edx)
+  {
+    ONCELOG("[sbz] SBLogoScene__Init_544540\n");
+
+    int TimeComulative_709940; // eax
+    float nWidth_v3; // [esp+0h] [ebp-260h]
+    float nHeight_v4; // [esp+4h] [ebp-25Ch]
+    CString strPPFileName; // [esp+2Ch] [ebp-234h] BYREF
+    CString strLogoBMPFileName; // [esp+30h] [ebp-230h] BYREF
+    char szPPFileName_v8[260]; // [esp+34h] [ebp-22Ch] BYREF
+    char szLogoBMPFileName[260]; // [esp+144h] [ebp-11Ch] BYREF
+
+    memset(szLogoBMPFileName, 0, sizeof(szLogoBMPFileName));
+
+    memset(szPPFileName_v8, 0, sizeof(szPPFileName_v8));
+
+    nHeight_v4 = (float)This->pGlobal->nHeight_15C;
+    nWidth_v3 = (float)This->pGlobal->nWidth_158;
+    This->spriteLogos_4[0] = CStructImage2D_80__InitImage2D_707340(nWidth_v3, nHeight_v4, 1.0, 0);
+    if ( This->spriteLogos_4[1] )
+      UpdateSpriteQuadVB_707570(This->spriteLogos_4[0]);
+    CSB_Path__AppendFileNameFormat(This->pPath, szPPFileName_v8, 0x104u, "data/sb07_00.pp");
+    CSB_Path__AppendFormat2(This->pPath, szLogoBMPFileName, 0x104u, "%s%s", "", "logo.bmp");
+    
+    CString__SetStringOrByResID_402C50(&strLogoBMPFileName, szLogoBMPFileName);
+   
+    CString__SetStringOrByResID_402C50(&strPPFileName, szPPFileName_v8);
+   
+    This->spriteLogos_4[1] = CreateTexFromFileImage_707100(
+      &strPPFileName,
+      &This->pGameCore2->PackFormatSecret,
+      This->pGameCore2->PackFormatSecret.nPackType,
+      &strLogoBMPFileName,
+      1024.0,
+      768.0,
+      This->pGlobal->fTexScale_CFA0);
+
+    
+    CString__Destructor1(&strPPFileName);
+ 
+    CString__Destructor1(&strLogoBMPFileName);
+
+    if ( This->spriteLogos_4[1] )
+    {
+      This->spriteLogos_4[1]->scrollSpeed = This->pGlobal->scrollSpeed;
+      This->spriteLogos_4[1]->scrollOffsetX = 1;
+      This->spriteLogos_4[1]->scrollOffsetY = 1;
+      UpdateSpriteQuadVB_707570(This->spriteLogos_4[1]);
+    }
+    else
+    {
+     DebugPrintSource_416940(".\\!_SourceFiles\\sb\\scene\\sb_LogoScene.cpp", 151);
+     ShowErrors_416810(
+        0x1000003,
+        "<ÉçÉSèâä˙âª>ÉXÉvÉâÉCÉgÇÃì«Ç›çûÇ›Ç…é∏îs",
+        szPPFileName_v8,
+        szLogoBMPFileName);                 // "<Logo Initialization> Sprite loading failed"
+    }
+    SetFogEnable_6F32A0(0);
+    SetupSceneFog_6F3330(This->pSceneRenderMgr);
+    Do3D_6FA2A0(This->pSceneRenderMgr, 0.0, 1, 0);
+    UpdateTimeDelta_709820();
+    TimeComulative_709940 = GetTimeComulative_709940();
+    UpdateFrameTiming_696220(0, 0, TimeComulative_709940);
+    return 1;
+  }
+
+
   void register_LogoScene() {
     util::Hook(0x5448F0, hook_SBLogoScene__DoMainScene_5448F0, "SBLogoScene__DoMainScene_5448F0", 0);
     util::Hook(0x544B10, hook_SBLogoScene__DoChildUIRender_544B10, "SBLogoScene__DoChildUIRender_544B10", 0);
-
-    
+    util::Hook(0x544540, hook_SBLogoScene__Init_544540, "SBLogoScene__Init_544540", 0);
   }
 };

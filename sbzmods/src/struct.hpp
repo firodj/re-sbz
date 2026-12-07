@@ -2,6 +2,7 @@
 
 #include <string_view>
 #include <type_traits>
+#include "d3d9.h"
 
 namespace sbz {
 #pragma pack(push, 1)
@@ -282,7 +283,7 @@ namespace sbz {
     char nKeyLength;
     char _gap2[2];
     int dwDecryptKey[8];
-    char nType_D524;
+    char nPackType;
     char _gap25[3];
   };
 
@@ -495,6 +496,52 @@ namespace sbz {
     CInput_70* pInput70;
     CDlgCtrl* pDlgCtrl_19CD0;
   };
+  struct CColorFBGA_C
+  {
+    float cDB;
+    float cDG;
+    float cDR;
+  };
+
+  struct CStructImage2D_80
+  {
+    char bFlipV;
+    BYTE _gap1[3];
+    IDirect3DVertexBuffer9 *p_D3DVertexBuffer_2;
+    CStructImage_5C *pImage5C_8;
+    float srcWidth;
+    float srcHeight;
+    float posX;
+    float posY;
+    int posZ;
+    float originX;
+    float originY;
+    float scaleX;
+    float scaleY;
+    float cA;
+    float cSB;
+    float cSG;
+    float cSR;
+    float Pitch;
+    float Yaw;
+    float Roll;
+    CColorFBGA_C cdRGB;
+    float tuLeft;
+    float tuRight;
+    float tvTop;
+    float tvBottom;
+    BYTE nMaterialID;
+    BYTE _gap69[3];
+    float fTexScale;
+    char bHidden;
+    char flags_71;
+    char _gap72[2];
+    D2D_POINT_2F scrollSpeed;
+    char scrollOffsetX;
+    char scrollOffsetY;
+    char field_7E;
+    char field_7F;
+  };
 
   struct ISBLogoSceneVtbl
   {
@@ -536,12 +583,17 @@ namespace sbz {
   extern CSBZGlobal &g_SBZGlobal;
   extern int &g_nTestSceneMode_86EA5C;
 
-  extern char(__cdecl*InitScene_4951A0)(
-    ESBZScene nNextSceneID,
-    unsigned __int8 nStackOp,
-    unsigned __int8 nSceneState,
-    unsigned __int8 nTransition,
-    int nFadeInMs,
-    int nFadeOutMs);
-  
+  extern char(__cdecl*InitScene_4951A0)( ESBZScene nNextSceneID, unsigned __int8 nStackOp, unsigned __int8 nSceneState, unsigned __int8 nTransition, int nFadeInMs, int nFadeOutMs);
+  extern CSBZGlobal* (__cdecl* GetSBZGlobal_4052B0)(int nUnused);
+  extern void(__thiscall* CSB_GameInfo__SetLoadSceneMode_4981B0)(CSB_GameInfo* pGameInfo, char nMode);
+  extern void(__thiscall* CString__SetStringOrByResID_402C50)(CString* This, const char* Str);
+  extern CString*(__thiscall* CString__SetStringOrByResourceID)(CString*, const char*);
+ 
+  extern void(__thiscall* CString__Destructor1)(CString* This);
+  extern LPVOID(__cdecl*MemAllocate_719FA0)(SIZE_T dwBytes);
+  extern void(__cdecl* MemFree_71A030)(void* lpMem);
+  extern bool (*LogPrintF_416630)(char nSeverity, char nLevel, bool bLogging, const char* Format, ...);
+  extern void(__cdecl* DebugPrintSource_416940)(const char* SourceFilePath, int nLineNo);
+  extern void (__cdecl *ShowErrors_416810)(int, const char*, char *, char *);
+
 };

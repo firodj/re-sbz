@@ -365,7 +365,7 @@ namespace sbz {
 		PPRedirect ppRedirect(pstrFileName);
 		
 		DebugLog("[CPack::GetSubFileFromPP] fileName = %s, subFile = %s, type = %x, type(2) = %x, packmode = %x, getPPFolder = %s\n", 
-			pstrFileName->pszData, pstrSubName->pszData, nType, pPackFmtSec->nType_D524, pPackFmtSec->packMode_D500, ppRedirect.getPPFolder().c_str());
+			pstrFileName->pszData, pstrSubName->pszData, nType, pPackFmtSec->nPackType, pPackFmtSec->packMode_D500, ppRedirect.getPPFolder().c_str());
 
 		if (ppRedirect.subFileRead(pstrSubName, ppData, pSize)) {
 			return 1;
