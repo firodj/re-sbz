@@ -69,23 +69,23 @@ namespace sbz {
     reinterpret_cast<char(__thiscall*)(CSB_SpriteCtrl*, CPackFormatSecret*, char, CString, CString, CString, CString, CString)>(0x492060);
 
   // Loads a .xx scene object from a .pp archive into the render manager.
-  CSceneObjectTemp*(__cdecl* LoadXX_70DDC0)(CSceneRenderMgr* pRenderMgr, CString* pStrPPFile, CPackFormatSecret* pPackFmtSec,
+  CSceneObject*(__cdecl* LoadXX_70DDC0)(CSceneRenderMgr* pRenderMgr, CString* pStrPPFile, CPackFormatSecret* pPackFmtSec,
     char nPackType, CString* pStrXXFile, int a6, int a7) =
-    reinterpret_cast<CSceneObjectTemp*(__cdecl*)(CSceneRenderMgr*, CString*, CPackFormatSecret*, char, CString*, int, int)>(0x70DDC0);
+    reinterpret_cast<CSceneObject*(__cdecl*)(CSceneRenderMgr*, CString*, CPackFormatSecret*, char, CString*, int, int)>(0x70DDC0);
 
   // Attaches a .xa animation (from a .pp archive) to a scene object.
-  int(__cdecl* ScnObjLoadXAFromPP_70E050)(CSceneObjectTemp* pScnObj, CString* pStrPPFile, CPackFormatSecret* pPackFmtSec,
+  int(__cdecl* ScnObjLoadXAFromPP_70E050)(CSceneObject* pScnObj, CString* pStrPPFile, CPackFormatSecret* pPackFmtSec,
     char nPackType, CString* pStrSubFile) =
-    reinterpret_cast<int(__cdecl*)(CSceneObjectTemp*, CString*, CPackFormatSecret*, char, CString*)>(0x70E050);
+    reinterpret_cast<int(__cdecl*)(CSceneObject*, CString*, CPackFormatSecret*, char, CString*)>(0x70E050);
 
   // Starts playing an anim clip on a scene object.
-  void(__cdecl* PlayAnimClip_6E1ED0)(CSceneObjectTemp* pScnObj, int nClip, char bForce, char bTransition) =
-    reinterpret_cast<void(__cdecl*)(CSceneObjectTemp*, int, char, char)>(0x6E1ED0);
+  void(__cdecl* PlayAnimClip_6E1ED0)(CSceneObject* pScnObj, int nClip, char bForce, char bTransition) =
+    reinterpret_cast<void(__cdecl*)(CSceneObject*, int, char, char)>(0x6E1ED0);
 
   // Creates a named sprite (from a .pp archive) attached to a scene object.
-  void*(__cdecl* CreateScnSprite_718A20)(CSceneRenderMgr* pRenderMgr, CSceneObjectTemp* pScnObj, const char* szName,
+  void*(__cdecl* CreateScnSprite_718A20)(CSceneRenderMgr* pRenderMgr, CSceneObject* pScnObj, const char* szName,
     const char* szPPFile, CPackFormatSecret* pPackFmtSec, char nPackType, CString strTgaFile, char a8, char a9, char a10) =
-    reinterpret_cast<void*(__cdecl*)(CSceneRenderMgr*, CSceneObjectTemp*, const char*, const char*, CPackFormatSecret*, char, CString, char, char, char)>(0x718A20);
+    reinterpret_cast<void*(__cdecl*)(CSceneRenderMgr*, CSceneObject*, const char*, const char*, CPackFormatSecret*, char, CString, char, char, char)>(0x718A20);
 
   // CString: construct empty / printf-format / get char* / destruct.
   void(__thiscall* CString__Init_4035F0)(CString* This) =
@@ -167,6 +167,53 @@ namespace sbz {
   int(__cdecl* Game_rand_7C488A)() =
     reinterpret_cast<int(__cdecl*)()>(0x7C488A);
 
+  // --- SBTitleScene::DoMainScene_500640 helpers -------------------------------
+  // Key helpers (CSB_Key__PollLogicalKeys / CSB_Key__AnyKeyTriggered) come
+  // from struct.hpp as well (defined in logoscene.cpp).
+
+  // vtable+0x18: forwards to the camera implementation's Update.
+  char(__thiscall* CSB_CameraBase__Update_4034F0)(CSB_CameraBase* This) =
+    reinterpret_cast<char(__thiscall*)(CSB_CameraBase*)>(0x4034F0);
+
+  // True when the object's current anim clip is nClip and its weight
+  // (flt_398) reached 1.0, i.e. the clip finished playing.
+  bool(__cdecl* IsAnimClipDone_494F70)(CSceneObject* pScnObj, int nClip) =
+    reinterpret_cast<bool(__cdecl*)(CSceneObject*, int)>(0x494F70);
+
+  // Plays a sound on voice category 4: selects slot 2*nIndex (+1 when b2)
+  // and plays it looping (b3 == 0) or once (b3 != 0).
+  int(__thiscall* CSB_Sound__PlayVoice_49FBE0)(CSB_Sound* This, int nIndex, char b2, char b3, char b4) =
+    reinterpret_cast<int(__thiscall*)(CSB_Sound*, int, char, char, char)>(0x49FBE0);
+
+  // Sets the chaining flag (field_58) on anim clip nClip.
+  char(__cdecl* SetClipFlag_6E4680)(CSceneObject* pScnObj, int nClip, char bValue) =
+    reinterpret_cast<char(__cdecl*)(CSceneObject*, int, char)>(0x6E4680);
+
+  // Chains anim clip nClip to nNextClip (-1 clears the chain).
+  int(__cdecl* SetClipChain_6E1E40)(CSceneObject* pScnObj, int nClip, int nNextClip) =
+    reinterpret_cast<int(__cdecl*)(CSceneObject*, int, int)>(0x6E1E40);
+
+  // Title menu, phase 1: hover/select handling over the title sprites.
+  char(__thiscall* SBTitleScene__TitleMenuInput_500950)(SBTitleScene* This) =
+    reinterpret_cast<char(__thiscall*)(SBTitleScene*)>(0x500950);
+
+  // Title menu, phase 2: runs the child-scene transition for the selected
+  // menu item; non-zero while the transition is still in progress.
+  char(__thiscall* SBTitleScene__InitScene2_500C60)(SBTitleScene* This) =
+    reinterpret_cast<char(__thiscall*)(SBTitleScene*)>(0x500C60);
+
+  // Title menu, phase 4: applies the quit-confirm dialog answer (field_78).
+  char(__thiscall* SBTitleScene__ConfirmQuitResult_500D70)(SBTitleScene* This) =
+    reinterpret_cast<char(__thiscall*)(SBTitleScene*)>(0x500D70);
+
+  // Advances the scene object animation by the frame delta and runs the 3D pass.
+  char(__thiscall* SBTitleScene__DoChildScene_500830)(SBTitleScene* This) =
+    reinterpret_cast<char(__thiscall*)(SBTitleScene*)>(0x500830);
+
+  // Per-frame cursor update (bUpdateGraphic refreshes the cursor sprite).
+  char(__thiscall* CSB_CursorCtrl__Update_486290)(CSB_CursorCtrl* This, unsigned int bUpdateGraphic) =
+    reinterpret_cast<char(__thiscall*)(CSB_CursorCtrl*, unsigned int)>(0x486290);
+
   // --- Extracted function ----------------------------------------------------
 
   char __fastcall hook_SBTitleScene__Init_4FFA70(SBTitleScene* This, int edx)
@@ -205,7 +252,7 @@ namespace sbz {
       CString__SetStringOrByResourceID(&strColList, szSubFile);
       CString__SetStringOrByResourceID(&strSpList, "");
       CString__SetStringOrByResourceID(&strTexList, "");
-      LoadLst_492060(&This->spriteCtrl_4, pPackFmtSec, pPackFmtSec->nPackType,
+      LoadLst_492060(&This->pSpriteCtrl, pPackFmtSec, pPackFmtSec->nPackType,
                      strTexList, strSpList, strColList, strPPFile, strNone);
     }
 
@@ -368,7 +415,128 @@ namespace sbz {
     return 1;
   }
 
+  // ----------------------------------------------------------------------------
+  // Extracted from: SBTitleScene::DoMainScene_500640 @ 0x500640
+  //
+  // Per-frame title scene update. A small state machine on nPhase_3E:
+  //   0  intro playing - wait until anim clip 2 finished (or one of the
+  //      skip keys 0/1/20 was triggered), then force clip 2, replay the
+  //      random girl title voice and enter the menu (phase 1),
+  //   1  menu active - TitleMenuInput_500950 handles hover/select,
+  //   2  menu item picked - InitScene2_500C60 runs the child-scene
+  //      transition; while it returns non-zero the frame ends here,
+  //   3  fade back - chain the current anim clip to (current - 1) and
+  //      return to the menu,
+  //   4  quit-confirm dialog closed - ConfirmQuitResult applies the answer.
+  // Phases 0/1/4 and a non-progressing 2 fall through to the child-scene
+  // frame update (DoChildScene) and the cursor update. Always returns 1.
+  // ----------------------------------------------------------------------------
+
+  char __fastcall hook_SBTitleScene__DoMainScene_500640(SBTitleScene* This, int edx)
+  {
+    ONCELOG("[sbz] SBTitleScene__DoMainScene_500640\n");
+
+    // 1. Poll input, update the camera and re-apply the view matrix.
+    if (This->pKey)
+      CSB_Key__PollLogicalKeys(This->pKey);
+    CSB_CameraBase__Update_4034F0(This->pCameraBase);              // vtable+0x18
+    SetViewProjectionMatrix_6E4960(CSB_CameraBase__GetMat_418D00(This->pCameraBase));
+
+    // 2. Title phase state machine.
+    switch (This->nPhase_3E)
+    {
+      case 0:
+      {
+        // Intro: wait for the anim to finish or a skip key.
+        bool bIntroOver = IsAnimClipDone_494F70(This->pScnObj_38, 2);
+        if (This->pKey && CSB_Key__AnyKeyTriggered(This->pKey, 3, 0, 1, 20))
+          bIntroOver = true;
+
+        if (bIntroOver)
+        {
+          // Make sure the menu clip is running, replay the girl's title
+          // call and switch to the menu phase.
+          if (!IsAnimClipDone_494F70(This->pScnObj_38, 2))
+            PlayAnimClip_6E1ED0(This->pScnObj_38, 2, 1, 0);
+          if (This->pSound && This->nGirlIndex_44 != -1)
+            CSB_Sound__PlayVoice_49FBE0(This->pSound, This->nGirlIndex_44, 0, 0, 0);
+          This->nPhase_3E = 1;
+        }
+        break;
+      }
+
+      case 1:
+        // Menu: hover/select handling over the title sprites.
+        SBTitleScene__TitleMenuInput_500950(This);
+        break;
+
+      case 2:
+        // Item picked: run the child-scene transition; while it reports
+        // progress the frame ends without the child-scene update.
+        if (SBTitleScene__InitScene2_500C60(This))
+          return 1;
+        break;
+
+      case 3:
+      {
+        // Fade back: enable chaining on the current clip and rewind it by
+        // one, then return to the menu. This path skips the child-scene
+        // and cursor updates entirely.
+        int nCurClip =This->pScnObj_38->scnAnimClipz_39C.nFadeState_1C3A4;
+        SetClipFlag_6E4680(This->pScnObj_38, nCurClip, 1);
+        SetClipChain_6E1E40(This->pScnObj_38, nCurClip, nCurClip - 1);
+        This->nPhase_3E = 1;
+        return 1;
+      }
+
+      case 4:
+        // Quit-confirm dialog closed: apply the answer.
+        SBTitleScene__ConfirmQuitResult_500D70(This);
+        break;
+
+      default:
+        break;
+    }
+
+    // 3. Advance the scene object animation, run the 3D pass and the cursor.
+    SBTitleScene__DoChildScene_500830(This);
+    if (This->pCursorCtrl)
+      CSB_CursorCtrl__Update_486290(This->pCursorCtrl, 1);
+
+    return 1;
+  }
+  void (__cdecl *SetAnimClipTiming)(CSceneObject *pScnObj, int nDeltaMs, float fTimeScale)
+    = reinterpret_cast<void (__cdecl*)(CSceneObject *pScnObj, int nDeltaMs, float fTimeScale)>(0x6e20c0);
+  void (__cdecl *UpdateObjectAnimation)(CSceneObject *pScnObj, char bSkipMorph, char bSkipMaterial, char bSkipSection2, char bSkipSection4, char bSkipFrames, char bSkipAux)
+    = reinterpret_cast<void (__cdecl*)(CSceneObject *pScnObj, char bSkipMorph, char bSkipMaterial, char bSkipSection2, char bSkipSection4, char bSkipFrames, char bSkipAux)>(0x6e2f00);
+
+  bool __fastcall hook_SBTitleScene__DoChildScene_500830(SBTitleScene* This, int _edx) {
+    ONCELOG("[sbz] SBTitleScene__DoChildScene_500830\n");
+
+    if ( This->pScnObj_38 )
+    {
+      SetAnimClipTiming(This->pScnObj_38, This->pGameData->nDeltaMs_D610, 1.0);
+      UpdateObjectAnimation(This->pScnObj_38, 0, 0, 0, 0, 0, 0);
+    }
+    Do3D_6FA2A0(This->pSceneRenderMgr, This->pGameData->nDeltaMs_D610, 1, 0);
+    return 1;
+  }
+
+  void (__thiscall *CSB_BackgroundSprite__Draw)(CSB_BackgroundSprite *This)
+    = reinterpret_cast<void (__thiscall*)(CSB_BackgroundSprite *)>(0x483670);
+
+  bool __fastcall hook_SBTitleScene__Do3DRender_5008B0(SBTitleScene* This, int _edx) {
+    ONCELOG("[sbz] SBTitleScene__Do3DRender_5008B0\n");
+
+    if ( This->pGameCore2->pBackgroundSprite )
+      CSB_BackgroundSprite__Draw(This->pGameCore2->pBackgroundSprite);
+    return 1;
+
+  }
+
   void register_TitleScene() {
     util::Hook(0x4FFA70, hook_SBTitleScene__Init_4FFA70, "SBTitleScene__Init_4FFA70", 0);
+    util::Hook(0x500640, hook_SBTitleScene__DoMainScene_500640, "SBTitleScene__DoMainScene_500640", 0);
+    util::Hook(0x500830, hook_SBTitleScene__DoChildScene_500830, "SBTitleScene::DoChildScene_500830", 0);
   }
 };

@@ -42,6 +42,7 @@ namespace sbz {
     static_assert(sizeof(CCameraCalc) == 0x68, "CCameraCalc size mismatch");
     static_assert(sizeof(CSB_CameraBase) == 0x10, "CSB_CameraBase size mismatch");
     static_assert(sizeof(SBTitleScene) == 0x7C, "SBTitleScene size mismatch");
+    static_assert(sizeof(CSceneObject) == 0x1C9AC, "CSceneObject size mismatch");
       
   }
 

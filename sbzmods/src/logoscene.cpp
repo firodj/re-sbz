@@ -53,8 +53,8 @@ namespace sbz {
 
   HRESULT(__cdecl*SetFogEnable_6F32A0)(DWORD value_a1) =
     reinterpret_cast<HRESULT(__cdecl*)(DWORD value_a1)>(0x6F32A0);
-  void (*Do3D_6FA2A0)(CSceneRenderMgr* pRenderMgr, float deltaMs, char a4, char a5) =
-    reinterpret_cast<void (*)(CSceneRenderMgr* pRenderMgr, float deltaMs, char a4, char a5)>(0x6FA2A0);
+  void (*Do3D_6FA2A0)(CSceneRenderMgr* pRenderMgr, int deltaMs, char a4, char a5) =
+    reinterpret_cast<void (*)(CSceneRenderMgr* pRenderMgr, int deltaMs, char a4, char a5)>(0x6FA2A0);
   void (*UpdateTimeDelta_709820)() =
     reinterpret_cast<void (*)()>(0x709820);
   int (__cdecl *GetTimeComulative_709940)()
@@ -176,10 +176,38 @@ namespace sbz {
     }
     SetFogEnable_6F32A0(0);
     SetupSceneFog_6F3330(This->pSceneRenderMgr);
-    Do3D_6FA2A0(This->pSceneRenderMgr, 0.0, 1, 0);
+    Do3D_6FA2A0(This->pSceneRenderMgr, 0, 1, 0);
     UpdateTimeDelta_709820();
     TimeComulative_709940 = GetTimeComulative_709940();
     UpdateFrameTiming_696220(0, 0, TimeComulative_709940);
+    return 1;
+  }
+
+  char (__thiscall *SBTitleScene__DoChildUIRender_500920)(SBTitleScene *This)
+    = reinterpret_cast<char (__thiscall*)(SBTitleScene *This)>(0x500920);
+  void * (__thiscall *CSB_CursorCtrl__sub_486430)(CSB_CursorCtrl *This)
+    = reinterpret_cast<void * (__thiscall*)(CSB_CursorCtrl *This)>(0x486430);
+
+  bool __fastcall hook_SBTitleScene__DoMainUIRender_5008E0(SBTitleScene *This, int _edx)
+  {
+    ONCELOG("[sbz] SBTitleScene__DoMainUIRender_5008E0\n");
+    
+    SBTitleScene__DoChildUIRender_500920(This);
+    if ( This->pCursorCtrl )
+      CSB_CursorCtrl__sub_486430(This->pCursorCtrl);
+    return 1;
+  }
+
+  void * (__thiscall *CSB_SpriteCtrl__UpdateAllSpriteVB)(CSB_SpriteCtrl *This)
+    = reinterpret_cast<void * (__thiscall*)(CSB_SpriteCtrl *This)>(0x486a30);
+  int (__thiscall *CSB_SpriteCtrl__DrawAllSprites)(CSB_SpriteCtrl *This)
+    = reinterpret_cast<int (__thiscall*)(CSB_SpriteCtrl *This)>(0x44e570);
+  bool __fastcall hook_SBTitleScene__DoChildUIRender_500920(SBTitleScene *This, int _edx)
+  {
+    ONCELOG("[sbz] SBTitleScene__DoChildUIRender_500920\n");
+
+    CSB_SpriteCtrl__UpdateAllSpriteVB(&This->pSpriteCtrl);
+    CSB_SpriteCtrl__DrawAllSprites(&This->pSpriteCtrl);
     return 1;
   }
 
@@ -188,5 +216,8 @@ namespace sbz {
     util::Hook(0x5448F0, hook_SBLogoScene__DoMainScene_5448F0, "SBLogoScene__DoMainScene_5448F0", 0);
     util::Hook(0x544B10, hook_SBLogoScene__DoChildUIRender_544B10, "SBLogoScene__DoChildUIRender_544B10", 0);
     util::Hook(0x544540, hook_SBLogoScene__Init_544540, "SBLogoScene__Init_544540", 0);
+    util::Hook(0x5008e0, hook_SBTitleScene__DoMainUIRender_5008E0, "SBTitleScene__DoMainUIRender_5008E0", 0);
+    util::Hook(0x500920, hook_SBTitleScene__DoChildUIRender_500920, "SBTitleScene__DoChildUIRender_500920", 0);
+
   }
 };

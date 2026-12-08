@@ -4,6 +4,8 @@
 #include <type_traits>
 #include "d3d9.h"
 
+typedef D3DVECTOR D3DXVECTOR3;
+
 namespace sbz {
 #pragma pack(push, 1)
 
@@ -51,6 +53,7 @@ namespace sbz {
     TOOL_SCENE = 1005,
   };
 
+
   enum EInputState
   {
     InputState_IDLE = 0x0,
@@ -60,7 +63,7 @@ namespace sbz {
   };
 
   struct CSBZGlobal;
-
+  
   struct CSceneCallbacks
   {
     int nID;
@@ -114,7 +117,7 @@ namespace sbz {
     int nSceneState;
   };
 
-  struct CSceneObjectTemp;
+  struct CSceneObject;
   struct CStructImage_5C;
   struct CScnSubLight_174;
   struct CFXUnk;
@@ -125,7 +128,7 @@ namespace sbz {
   struct CSceneRenderMgr
   {
     int field_0;
-    CSceneObjectTemp* arrSceneObjects[1280];
+    CSceneObject* arrSceneObjects[1280];
     int nCountImages_1404;
     CStructImage_5C* arrImages_1408[1024];
     char bools_2408[256];
@@ -544,6 +547,230 @@ namespace sbz {
     char field_7F;
   };
 
+  struct CScnFrame_21C;
+  struct CScnAnimMorphIndexSet_18;
+  struct CScnAnimMorphKeyFrame_14;
+  struct CScnAnimMorphClip_44;
+  struct CScnMaterial_134;
+  struct CScnMaterialSect_58;
+  struct CScnXASection2_38;
+  struct CScnXASection4_10;
+  struct CScnAnimTrack_19;
+  struct CScnSub_S90;
+  struct CScnSubObject_F4;
+  struct CNeckStruct_18;
+  struct CNeckStruct_E14;
+
+  struct CScnSubObject_10
+  {
+    int field_0;
+    int field_4;
+    char field_8;
+    char field_9;
+    char _gapA[2];
+    CScnSubObject_F4 *ptr_C;
+  };
+  struct CScnAnimAnimationClip_70
+  {
+    char name[44];
+    DWORD field_2C;
+    char _gap30[16];
+    float speed_40;
+    int field_44;
+    float start_48;
+    float end_4C;
+    char field_50;
+    char field_51;
+    char field_52;
+    char field_53;
+    int next_54;
+    char field_58;
+    char _gap59[3];
+    int field_5C;
+    char char_60[16];
+  };
+
+  struct CScnAnimAnimationClips_1C034
+  {
+    CScnAnimAnimationClip_70 arrAnimClips_39C[1024];
+    int field_1C39C;
+    int field_1C3A0;
+    int nFadeState_1C3A4;
+    float field_1C00C;
+    float field_1C010;
+    int fFadeDone_1C014;
+    int field_1C018;
+    int field_1C01C;
+    int nDeltaMs_1C020;
+    float fTimeScale_1C024;
+    int field_1C028;
+    int field_1C02C;
+    float fields_1C030;
+  };
+
+  struct CNeckData
+  {
+    DWORD field_0;
+    int field_4;
+    CSceneRenderMgr *pSceneRenderMgr_8;
+    CScnFrame_21C *pScnSubObj_C;
+    CScnFrame_21C *pParentFrame;
+    int field_14;
+    CNeckStruct_18 *pNeckStruct18_18;
+    __int16 wCount_1C;
+    char _gap1E[2];
+    CNeckStruct_E14 *pNeckE14_20;
+    int field_24;
+    int field_28;
+    int field_2C;
+    int field_30;
+    int field_34;
+    char bool_38;
+    char byte_39;
+    char _gap3A[2];
+    char field_3C;
+    char field_3D;
+    char byte_3E;
+    char field_3F;
+    char field_40;
+    char _gap41[3];
+    int field_44;
+    int field_48;
+    int field_4C;
+    D3DMATRIX matLocal_50;
+    D3DMATRIX mat4x4_90;
+    D3DMATRIX mat4x4_D0;
+    D3DMATRIX matParent_110;
+    D3DMATRIX matWorld_150;
+    char gap190[8];
+    float yawAngle_198;
+    float pitchAngle_19C;
+    float pitchAngleClamp_1A0;
+    float yawAngleClamp_1A4;
+    D3DXVECTOR3 yawRotAxis_1A8;
+    D3DXVECTOR3 pitchRotAxis_1B4;
+  };
+
+  struct CEyesData
+  {
+    int field_0;
+    CNeckData eyesData_4;
+    CNeckData eyesData_1C4;
+    char gap384[8];
+    __int16 wCount_38C;
+    char _gap38E[2];
+    CNeckStruct_E14 *pEyesE14_20_390;
+    char gap394[20];
+    char field_3A8;
+    char gap3A9[7];
+  };
+
+
+  struct CSceneObject
+  {
+    int field_0;
+    char name_4[64];
+    int field_44;
+    int _gap48[2];
+    int field_50;
+    float floats_54[16];
+    char _gap94[72];
+    char field_DC;
+    char _gapDD[3];
+    char field_E0;
+    char _gapE1[35];
+    char bParseFlag_104;
+    char _gap105;
+    char szPath_106[256];
+    char field_206;
+    char field_207;
+    CScnFrame_21C *pScnSubObj21C_208;
+    CScnFrame_21C *pScnSubObj21C_20C;
+    CSceneObject *pScnObj_210;
+    char byte_214;
+    char field_215;
+    char _gap216[2];
+    CScnFrame_21C *pScnFrame_218;
+    int field_21C;
+    int nCountMorphIndexSets;
+    CScnAnimMorphIndexSet_18 *pMorphIndexSets;
+    int nCountMorphKeyframes;
+    CScnAnimMorphKeyFrame_14 *pMorphKeyFrames;
+    int nCountMorphClips;
+    CScnAnimMorphClip_44 *pMorphClips;
+    int _gap238[6];
+    int field_250;
+    int _gap254[6];
+    int field_26C;
+    int field_270;
+    int _gap274[5];
+    float flt_288;
+    int field_28C;
+    float flt_290;
+    int field_294;
+    char field_298;
+    char _gap299;
+    char field_29A;
+    char _gap29B[37];
+    char field_2C0;
+    char _gap2C1[3];
+    char nCount_2C4;
+    char _gap2C5[3];
+    CScnSubLight_174 *ptr_2C8;
+    int field_2CC;
+    int field_2D0;
+    int field_2D4;
+    int field_2D8;
+    int field_2DC;
+    int field_2E0;
+    int field_2E4;
+    CScnSubObject_10 field_2E8;
+    float fogStart_2F8;
+    float fogEnd_2FC;
+    DWORD fogColor_300;
+    float sum_304;
+    int nCountMaterials_308;
+    CScnMaterial_134 *pMaterials_30C;
+    int nCountMaterials_310;
+    CScnMaterialSect_58 *pMaterialSect_314;
+    int nCountSection2_318;
+    CScnXASection2_38 *pSection2_31C;
+    int nCountSection4_320;
+    CScnXASection4_10 *pSections4_324;
+    int _gap328;
+    int nCountTracks_32C;
+    CScnAnimTrack_19 *pAnimationTracks_330;
+    int field_334;
+    void *ptr_338;
+    int field_33C;
+    int field_340;
+    void *ptr_344;
+    int field_348;
+    int field_34C;
+    int _gap350[15];
+    int field_38C;
+    int field_390;
+    int field_394;
+    float flt_398;
+    CScnAnimAnimationClips_1C034 scnAnimClipz_39C;
+    int nCountArrFrames;
+    CScnFrame_21C *pArrFrames;
+    int field_1C3D8;
+    CScnSub_S90 *pScnSub_S90_1C3DC;
+    D3DMATRIX mat4x4_1C3E0;
+    float fAlpha_1C420;
+    int nAlphaFlags_1C424;
+    CNeckData neck_1C428;
+    CEyesData eyes_1C5E8;
+    int nXxFormat;
+    int nXAFormat_1C99C;
+    int xlType_1C9A0;
+    int field_1C9A4;
+    char bRenderable_1C9A8;
+    char _gap1C9A9[3];
+  };
+
+
   struct ISBLogoSceneVtbl
   {
     void (__fastcall *SBLogoScene__Destroy_544C90)(SBLogoScene *This, int edx, char);
@@ -616,16 +843,21 @@ namespace sbz {
     char _gapE[2];
   };
 
+  struct ISBTitleSceneVtbl
+  {
+    void *(__thiscall *Destroy_501000)(void *This, char);
+  };
+
   struct SBTitleScene
   {
-    void *lpVtbl;                       // ISBTitleSceneVtbl*
-    CSB_SpriteCtrl spriteCtrl_4;        // title sprite lists (LoadLst_492060)
-    CSceneObjectTemp *pScnObj_38;       // scene_title.xx object (+ .xa animation)
+    ISBTitleSceneVtbl *lpVtbl;                       // ISBTitleSceneVtbl*
+    CSB_SpriteCtrl pSpriteCtrl;         // title sprite lists (LoadLst_492060)
+    CSceneObject *pScnObj_38;       // scene_title.xx object (+ .xa animation)
     char bSaveFlag_3C;                  // LoadSave_500E10: any save data found
     char bGirlFlag_3D;                  // LoadSave_500E10: a save has girl data
-    char field_3E;
-    char field_3F;
-    float field_40;
+    char nPhase_3E;                     // title state machine: 0=intro anim, 1=menu, 2=item picked, 3=fade back, 4=quit confirm
+    char nMenuItem_3F;                  // selected title menu item (0..4)
+    float fSwitchTime_40;               // anim time threshold set when a menu item is picked
     int nGirlIndex_44;                  // random title-voice girl (0..4, -1 = load failed)
     CSBZGlobal *pGlobal;                // +0x48, same context tail as SBLogoScene
     CGameData *pGameData;               // +0x4C
@@ -675,10 +907,14 @@ namespace sbz {
   extern char* (*CSB_Path__AppendFormat2)(CSB_Path* This, char* pOut, unsigned int nSize, const char* Format, ...);
   extern HRESULT(__cdecl* SetFogEnable_6F32A0)(DWORD value_a1);
   extern void(__cdecl* SetupSceneFog_6F3330)(CSceneRenderMgr* pSceneRenderMgr);
-  extern void (*Do3D_6FA2A0)(CSceneRenderMgr* pRenderMgr, float deltaMs, char a4, char a5);
+  extern void (*Do3D_6FA2A0)(CSceneRenderMgr* pRenderMgr, int nDeltaMs, char a4, char a5);
   extern void (*UpdateTimeDelta_709820)();
   extern int (__cdecl *GetTimeComulative_709940)();
   extern void (__cdecl *UpdateFrameTiming_696220)(float *pOutFPS, int *pOutDeltaMs, int dwCurrentTime);
   extern HRESULT(__thiscall* CSB_Sound__PlaySound_49FB50)(CSB_Sound* This, int Category, int nIndex, char bMode, char bLoop);
+
+  // Key polling, defined in logoscene.cpp.
+  extern bool(__thiscall* CSB_Key__PollLogicalKeys)(CSB_Key* This);
+  extern bool (*CSB_Key__AnyKeyTriggered)(CSB_Key* pKey, int nKeyCount, ...);
 
 };
