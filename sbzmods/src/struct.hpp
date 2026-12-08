@@ -311,6 +311,7 @@ namespace sbz {
     char field_1F;
   };
   struct CSB_CameraBase;
+  struct CSB_CameraNormal;
   struct CSB_Key;
   struct CSpriteSheet;
   struct CSB_BackgroundSprite;
@@ -569,6 +570,79 @@ namespace sbz {
     CSB_Sound *pSound;
   };
 
+  // Sprite list controller embedded in SBTitleScene (LoadLst_492060 target).
+  struct CISE_SpriteCtrl
+  {
+    void *lpVtbl;                       // CSpriteCtrlVtbl*
+    CSpriteSheet *pSpriteSheet_4;       // loaded tex/sp/col arrays
+    int struct_collis_8;
+    int field_C;
+    int field_10;
+    int field_14;
+    int field_18;
+    int nSpLstCount_1C;
+    int field_20;
+  };
+
+  struct CSB_SpriteCtrl
+  {
+    CISE_SpriteCtrl spriteCtrl_0;
+    CVectorT4 vec4_24;
+  };
+
+  // Camera setup block passed to CCameraNormal::SetCameraCalc (vtable+0x50).
+  struct CCameraCalc
+  {
+    void *lpVtbl;                       // ICameraCalcVtbl*
+    float fPitch_4;
+    float fYaw_8;
+    float fRoll_C;
+    float fEyePullbackZ_10;             // camera pull-back distance
+    float flt_14;                       // unknown scale factor
+    float fPosX_18;
+    float fPosY_1C;
+    float fPosZ_20;
+    D3DMATRIX mat4x4_24;                // orientation
+    D3DMATRIX *pMatOverride_64;         // optional matrix override
+  };
+
+  struct CSB_CameraBase
+  {
+    void *lpVtbl;                       // ICCameraBaseVtbl*
+    CSB_CameraNormal *pSBCameraNormal_4; // camera implementation object
+    void *pCameraKeyCfg_8;              // CCameraKeyCfg*
+    char field_C;
+    char field_D;
+    char _gapE[2];
+  };
+
+  struct SBTitleScene
+  {
+    void *lpVtbl;                       // ISBTitleSceneVtbl*
+    CSB_SpriteCtrl spriteCtrl_4;        // title sprite lists (LoadLst_492060)
+    CSceneObjectTemp *pScnObj_38;       // scene_title.xx object (+ .xa animation)
+    char bSaveFlag_3C;                  // LoadSave_500E10: any save data found
+    char bGirlFlag_3D;                  // LoadSave_500E10: a save has girl data
+    char field_3E;
+    char field_3F;
+    float field_40;
+    int nGirlIndex_44;                  // random title-voice girl (0..4, -1 = load failed)
+    CSBZGlobal *pGlobal;                // +0x48, same context tail as SBLogoScene
+    CGameData *pGameData;               // +0x4C
+    CSBGameCore *pGameCore1;            // +0x50
+    CSBGameCore *pGameCore2;            // +0x54
+    CSceneRenderMgr *pSceneRenderMgr;   // +0x58
+    CMouseState *pMouseState0;          // +0x5C
+    CSB_CameraBase *pCameraBase;        // +0x60
+    CSB_Key *pKey;                      // +0x64
+    CSB_Path *pPath;                    // +0x68
+    CSB_Sound *pSound;                  // +0x6C
+    CSB_GameInfo *pGameInfo;            // +0x70
+    CSB_CursorCtrl *pCursorCtrl;        // +0x74
+    char field_78;
+    char _gap79[3];
+  };
+
 
 #pragma pack(pop)
 
@@ -595,5 +669,16 @@ namespace sbz {
   extern bool (*LogPrintF_416630)(char nSeverity, char nLevel, bool bLogging, const char* Format, ...);
   extern void(__cdecl* DebugPrintSource_416940)(const char* SourceFilePath, int nLineNo);
   extern void (__cdecl *ShowErrors_416810)(int, const char*, char *, char *);
+
+  // Path builders + end-of-Init frame setup, defined in logoscene.cpp.
+  extern char* (*CSB_Path__AppendFileNameFormat)(CSB_Path* pPath, char* pOut, unsigned int nSize, const char* Format, ...);
+  extern char* (*CSB_Path__AppendFormat2)(CSB_Path* This, char* pOut, unsigned int nSize, const char* Format, ...);
+  extern HRESULT(__cdecl* SetFogEnable_6F32A0)(DWORD value_a1);
+  extern void(__cdecl* SetupSceneFog_6F3330)(CSceneRenderMgr* pSceneRenderMgr);
+  extern void (*Do3D_6FA2A0)(CSceneRenderMgr* pRenderMgr, float deltaMs, char a4, char a5);
+  extern void (*UpdateTimeDelta_709820)();
+  extern int (__cdecl *GetTimeComulative_709940)();
+  extern void (__cdecl *UpdateFrameTiming_696220)(float *pOutFPS, int *pOutDeltaMs, int dwCurrentTime);
+  extern HRESULT(__thiscall* CSB_Sound__PlaySound_49FB50)(CSB_Sound* This, int Category, int nIndex, char bMode, char bLoop);
 
 };

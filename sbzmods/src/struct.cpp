@@ -37,6 +37,11 @@ namespace sbz {
     static_assert(sizeof(SBLogoScene) == 0x3C, "SBLogoScene size mismatch");
     static_assert(sizeof(CVectorT4) == 0x10, "CVectorT4 size mismatch");
     static_assert(sizeof(CStructImage2D_80) == 0x80, "CStructImage2D_80 size mismatch");
+    static_assert(sizeof(CISE_SpriteCtrl) == 0x24, "CISE_SpriteCtrl size mismatch");
+    static_assert(sizeof(CSB_SpriteCtrl) == 0x34, "CSB_SpriteCtrl size mismatch");
+    static_assert(sizeof(CCameraCalc) == 0x68, "CCameraCalc size mismatch");
+    static_assert(sizeof(CSB_CameraBase) == 0x10, "CSB_CameraBase size mismatch");
+    static_assert(sizeof(SBTitleScene) == 0x7C, "SBTitleScene size mismatch");
       
   }
 

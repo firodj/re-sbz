@@ -176,6 +176,7 @@
     <ClCompile Include="src\scene.cpp" />
     <ClCompile Include="src\script.cpp" />
     <ClCompile Include="src\struct.cpp" />
+    <ClCompile Include="src\titlescene.cpp" />
     <ClCompile Include="stb_image.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
     </ClCompile>
