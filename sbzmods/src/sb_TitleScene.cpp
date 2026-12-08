@@ -146,12 +146,12 @@ namespace sbz {
   //   +0x50 copies a camera calc into the camera's working slot,
   //   +0x40 resets the key params and applies the working calc,
   //   +0x38 is the per-frame Update (evaluates the matrices once here).
-  void(__thiscall* CCameraNormal__SetCameraCalc_485E60)(CSB_CameraNormal* This, CCameraCalc* pCameraCalc) =
-    reinterpret_cast<void(__thiscall*)(CSB_CameraNormal*, CCameraCalc*)>(0x485E60);
-  void(__thiscall* CCameraNormal__ApplyCalc_485CF0)(CSB_CameraNormal* This) =
-    reinterpret_cast<void(__thiscall*)(CSB_CameraNormal*)>(0x485CF0);
-  char(__thiscall* CSB_CameraNormal__Update_484070)(CSB_CameraNormal* This) =
-    reinterpret_cast<char(__thiscall*)(CSB_CameraNormal*)>(0x484070);
+  //void(__thiscall* CCameraNormal__SetCameraCalc_485E60)(CSB_CameraNormal* This, CCameraCalc* pCameraCalc) =
+  //  reinterpret_cast<void(__thiscall*)(CSB_CameraNormal*, CCameraCalc*)>(0x485E60);
+  //void(__thiscall* CCameraNormal__ApplyCalc_485CF0)(CSB_CameraNormal* This) =
+  //  reinterpret_cast<void(__thiscall*)(CSB_CameraNormal*)>(0x485CF0);
+  //char(__thiscall* CSB_CameraNormal__Update_484070)(CSB_CameraNormal* This) =
+  //  reinterpret_cast<char(__thiscall*)(CSB_CameraNormal*)>(0x484070);
 
   // MSVC RTTI helper + type descriptors, used to downcast the camera impl
   // (CCameraNormal -> CSB_CameraNormal) exactly like the original code.
@@ -172,8 +172,8 @@ namespace sbz {
   // from struct.hpp as well (defined in logoscene.cpp).
 
   // vtable+0x18: forwards to the camera implementation's Update.
-  char(__thiscall* CSB_CameraBase__Update_4034F0)(CSB_CameraBase* This) =
-    reinterpret_cast<char(__thiscall*)(CSB_CameraBase*)>(0x4034F0);
+  //char(__thiscall* CSB_CameraBase__Update_4034F0)(CSB_CameraBase* This) =
+  //  reinterpret_cast<char(__thiscall*)(CSB_CameraBase*)>(0x4034F0);
 
   // True when the object's current anim clip is nClip and its weight
   // (flt_398) reached 1.0, i.e. the clip finished playing.
@@ -232,6 +232,7 @@ namespace sbz {
     //    every sound channel.
     if (This->pGameCore2->pBackgroundSprite)
       CSB_BackgroundSprite__SetColorTint_483710(This->pGameCore2->pBackgroundSprite, 0xFFFFFFFF);
+
     DestroySharedObjects_496A30(This->pGlobal, 1, 1, 1);
     CSB_Sound__RemoveChannels_4A0900(This->pSound, 0x0F);
 
@@ -378,7 +379,7 @@ namespace sbz {
     //    dispatching vtable +0x50/+0x40/+0x38, which map to the three
     //    CSB_CameraNormal helpers below.)
     CSB_CameraNormal* pCamera = (CSB_CameraNormal*)RTDynamicCast_7C3F3C(
-        This->pCameraBase->pSBCameraNormal_4, 0,
+        This->pCameraBase->pSBCameraNormal, 0,
         g_pRTTI_CCameraNormal_867124, g_pRTTI_CSB_CameraNormal_867140, 0);
     {
       CCameraCalc cameraCalc;
@@ -396,10 +397,13 @@ namespace sbz {
       mat._11 = mat._22 = mat._33 = mat._44 = 1.0f;  // identity orientation
       cameraCalc.pMatOverride_64 = nullptr;
 
-      CCameraNormal__SetCameraCalc_485E60(pCamera, &cameraCalc);  // vtable+0x50
+      //CCameraNormal__SetCameraCalc_485E60(pCamera, &cameraCalc);  // vtable+0x50
+      pCamera->lpVtbl->SetCameraCalc_485E60(pCamera, &cameraCalc);
       SetProjectionMatrix_6E4B60(0.5f, 0.5f, 1000.0f);            // fovy, znear, zfar
-      CCameraNormal__ApplyCalc_485CF0(pCamera);                   // vtable+0x40
-      CSB_CameraNormal__Update_484070(pCamera);                   // vtable+0x38
+      //CCameraNormal__ApplyCalc_485CF0(pCamera);                   // vtable+0x40
+      pCamera->lpVtbl->ApplyCalc_485CF0(pCamera);
+      //CSB_CameraNormal__Update_484070(pCamera);                   // vtable+0x38
+      pCamera->lpVtbl->Update_648D70(pCamera);
       SetViewProjectionMatrix_6E4960(CSB_CameraBase__GetMat_418D00(This->pCameraBase));
       CCameraCalc__dtor_418750(&cameraCalc);
     }
@@ -439,7 +443,9 @@ namespace sbz {
     // 1. Poll input, update the camera and re-apply the view matrix.
     if (This->pKey)
       CSB_Key__PollLogicalKeys(This->pKey);
-    CSB_CameraBase__Update_4034F0(This->pCameraBase);              // vtable+0x18
+    //CSB_CameraBase__Update_4034F0(This->pCameraBase);              // vtable+0x18
+    This->pCameraBase->lpVtbl->Update_4034F0(This->pCameraBase);
+
     SetViewProjectionMatrix_6E4960(CSB_CameraBase__GetMat_418D00(This->pCameraBase));
 
     // 2. Title phase state machine.
@@ -538,5 +544,6 @@ namespace sbz {
     util::Hook(0x4FFA70, hook_SBTitleScene__Init_4FFA70, "SBTitleScene__Init_4FFA70", 0);
     util::Hook(0x500640, hook_SBTitleScene__DoMainScene_500640, "SBTitleScene__DoMainScene_500640", 0);
     util::Hook(0x500830, hook_SBTitleScene__DoChildScene_500830, "SBTitleScene::DoChildScene_500830", 0);
+    util::Hook(0x5008B0, hook_SBTitleScene__Do3DRender_5008B0, "SBTitleScene__Do3DRender_5008B0", 0);
   }
 };

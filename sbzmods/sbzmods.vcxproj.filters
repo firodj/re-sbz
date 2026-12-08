@@ -18,10 +18,10 @@
     <ClCompile Include="src\scene.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="src\logoscene.cpp">
+    <ClCompile Include="src\sb_LogoScene.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="src\titlescene.cpp">
+    <ClCompile Include="src\sb_TitleScene.cpp">
       <Filter>src</Filter>
     </ClCompile>
   </ItemGroup>

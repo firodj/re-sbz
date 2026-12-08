@@ -833,11 +833,211 @@ namespace sbz {
     D3DMATRIX *pMatOverride_64;         // optional matrix override
   };
 
-  struct CSB_CameraBase
+  struct CCameraKeyParam // size 0x10
   {
-    void *lpVtbl;                       // ICCameraBaseVtbl*
-    CSB_CameraNormal *pSBCameraNormal_4; // camera implementation object
-    void *pCameraKeyCfg_8;              // CCameraKeyCfg*
+    void *lpVtbl;
+    float flt_4;
+    float flt_8;
+    float flt_C;
+  };
+
+  struct CCameraNormal;
+  struct ICameraNormalVtbl
+  {
+    void (__thiscall *Destroy_485EC0)(CCameraNormal *This, char);
+    int (__thiscall *CCameraNormal__method_4_6475B0)(CCameraNormal *This);
+    char (__thiscall *CCameraNormal__method_8_647830)(CCameraNormal *This, int, CString *, CPackFormatSecret *, char, CString *, char);
+    char (__thiscall *CCameraNormal__method_C_6478D0)(CCameraNormal *This);
+    int (__thiscall *CCameraNormal__method_10_647930)(CCameraNormal *This, BYTE *, int, int, int, int);
+    char (__thiscall *CCameraNormal__method_14_647A80)(CCameraNormal *This, BYTE *, unsigned int);
+    char (__thiscall *CCameraNormal__method_18_648030)(CCameraNormal *This, int, int, float, float, float);
+    char (__thiscall *CCameraNormal__method_1C_6486A0)(CCameraNormal *This, float, float, float);
+    char (__thiscall *CCameraNormal__method_20_648870)(CCameraNormal *This, float);
+    char (__thiscall *CCameraNormal__method_24_648900)(CCameraNormal *This, float);
+    char (__thiscall *CCameraNormal__method_28_648A10)(CCameraNormal *This, float);
+    char (__thiscall *CCameraNormal__method_2C_648B20)(CCameraNormal *This, float);
+    char (__thiscall *CCameraNormal__method_30_648C30)(CCameraNormal *This, float);
+    char (__thiscall *CCameraNormal__method_34_648CD0)(CCameraNormal *This, float);
+    char (__thiscall *Update_648D70)(CCameraNormal *This);
+    char (__stdcall *CCameraNormal__method_3C_6491A0)(int, int, char);
+    int (__thiscall *ApplyCalc_485CF0)(CCameraNormal *This);
+    int (__thiscall *CCameraNormal__method_44_485E00)(CCameraNormal *This, int);
+    int (__thiscall *CCameraNormal__method_48_485E20)(CCameraNormal *This, int);
+    int (__thiscall *CCameraNormal__method_4C_485E40)(CCameraNormal *This, int);
+    int (__thiscall *SetCameraCalc_485E60)(CCameraNormal *This, CCameraCalc*);
+    int (__thiscall *CCameraNormal__method_54_485E80)(CCameraNormal *This, int);
+    int (__thiscall *CCameraNormal__method_58_485EA0)(CCameraNormal *This, int);
+  };
+   
+  struct CCameraInfo // size 0x40
+  {
+    void *lpVtbl;
+    int field_4;
+    int field_8;
+    int field_C;
+    int field_10;
+    int field_14;
+    int field_18;
+    int field_1C;
+    int field_20;
+    int field_24;
+    int field_28;
+    int field_2C;
+    float field_30;
+    float field_34;
+    char field_38;
+    char field_39;
+    char field_3A;
+    char field_3B;
+    char field_3C;
+    char field_3D;
+    char field_3E;
+    char field_3F;
+  };
+
+
+  struct CCameraNormal // size 0x26C
+  {
+    ICameraNormalVtbl *lpVtbl;
+    char field_4;
+    char _gap5[3];
+    int field_8;
+    char field_C;
+    char bNotDrawCenter;
+    char field_E;
+    char _gapF;
+    void *field_10;
+    D3DMATRIX mat4x4_14;
+    D3DMATRIX mat4x4_54;
+    D3DMATRIX mat4x4_94;
+    CCameraKeyParam camKeyParam_D4;
+    CCameraKeyParam camKeyParam_E4;
+    CCameraKeyParam camKeyParam_F4;
+    CCameraKeyParam camKeyParam_104;
+    CCameraKeyParam camKeyParam_114;
+    CCameraKeyParam camKeyParam_124;
+    CCameraKeyParam camKeyParam_134;
+    CCameraKeyParam camKeyParam_144;
+    CCameraInfo CamInfo_154;
+    CCameraCalc *pCameraCalc_194;
+    CCameraCalc CameraCalc_198;
+    CCameraCalc CameraCalc_200;
+    int field_268;
+  };
+
+  struct CSB_CameraInfo;
+  struct ISB_CameraInfoVtbl
+  {
+    CSB_CameraInfo *(__thiscall *Destroy_41B590)(CSB_CameraInfo *This, char bFree);
+    CSB_CameraInfo *(__stdcall *Copy_41B340)(CSB_CameraInfo *pDest, CSB_CameraInfo *pSrc);
+  };
+
+
+  struct CSB_CameraInfo
+  {
+    ISB_CameraInfoVtbl *lpVtbl;
+    float field_4;
+    int field_8;
+    int field_C;
+    int field_10;
+    float field_14;
+    int field_18;
+    int field_1C;
+    int field_20;
+    int field_24;
+    int field_28;
+    int field_2C;
+    float flt_30;
+    float flt_34;
+    char field_38;
+    char field_39;
+    char field_3A;
+    char field_3B;
+    char field_3C;
+    char field_3D;
+    char field_3E;
+    char field_3F;
+    char field_40;
+    char field_41;
+    char field_42;
+    char field_43;
+    char field_44;
+    char field_45;
+    char _gap46[2];
+  };
+
+  struct CSB_CameraNormal : public CCameraNormal // size 0x2BC
+  {
+    CSB_CameraInfo CameraInfo;
+    int field_2B4;
+    char field_2B8;
+    char _gap2B9[2];
+    char field_2BB;
+  };
+
+  struct CCameraKeyCfg;
+
+  struct ICameraKeyCfgVtbl
+  {
+    void (__thiscall *Destroy_403140)(CCameraKeyCfg *This, char);
+    char (__thiscall *CCameraKeyCfg__method_4_647270)(CCameraKeyCfg *This);
+    char (__thiscall *CCameraKeyCfg__method_8_6472C0)(CCameraKeyCfg *This);
+  };
+
+
+  struct CCameraKeyCfg
+  {
+    ICameraKeyCfgVtbl *lpVtbl;
+    char field_4;
+    char field_5;
+    char field_6;
+    char field_7;
+    char field_8;
+    char field_9;
+    char field_A;
+    char field_B;
+    char field_C;
+    char field_D;
+    char field_E;
+    char field_F;
+    char field_10;
+    char field_11;
+    char field_12;
+    char field_13;
+    char field_14;
+    char field_15;
+    char field_16;
+    char field_17;
+    char field_18;
+    char field_19;
+    char field_1A;
+    char _gap1B;
+  };
+
+
+  struct CCameraBase;
+  struct ICameraBaseVtbl
+  {
+    CSB_CameraBase *(__thiscall *CCameraBase__method_0_403530)(CCameraBase *This, char);
+    char (__thiscall *CCameraBase__method_4_649330)(CCameraBase *This, CSB_CameraNormal *pSBCameraNormal, CCameraKeyCfg *pCameraKeyCfg);
+    char (__thiscall *CCameraBase__method_8_6493E0)(CCameraBase *This);
+    int (__thiscall *CCameraBase__method_C_649490)(CCameraBase *This, int, int, int, int);
+    int (__thiscall *CCameraBase__method_10_6494E0)(CCameraBase *This, int);
+    int (__thiscall *CCameraBase__method_14_4034B0)(CCameraBase *This, int, int, int, int, int);
+    int (__thiscall *Update_4034F0)(CCameraBase *This);
+    int (__thiscall *CCameraBase__method_1C_403510)(CCameraBase *This);
+  };
+
+
+  struct CCameraBase
+  {
+    ICameraBaseVtbl *lpVtbl;
+    CSB_CameraNormal *pSBCameraNormal;
+    CCameraKeyCfg *pCameraKeyCfg;
+  };
+
+  struct CSB_CameraBase: public CCameraBase
+  {
     char field_C;
     char field_D;
     char _gapE[2];

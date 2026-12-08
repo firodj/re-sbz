@@ -171,12 +171,12 @@
     <ClCompile Include="simplewebp.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="src\logoscene.cpp" />
+    <ClCompile Include="src\sb_LogoScene.cpp" />
     <ClCompile Include="src\pack.cpp" />
     <ClCompile Include="src\scene.cpp" />
     <ClCompile Include="src\script.cpp" />
     <ClCompile Include="src\struct.cpp" />
-    <ClCompile Include="src\titlescene.cpp" />
+    <ClCompile Include="src\sb_TitleScene.cpp" />
     <ClCompile Include="stb_image.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
     </ClCompile>
