@@ -898,6 +898,16 @@ namespace sbz {
     char gap3A9[7];
   };
 
+  struct CScnAnimMorphKeyFrame_14
+  {
+    int nNameLen;
+    char *pName;
+    int nCountVertices;
+    D3DXVECTOR3 *pPositionList;
+    D3DXVECTOR3 *pNormalList;
+  };
+
+
   struct CScnMaterialSect_58
   {
     int nNameLen;
@@ -907,6 +917,43 @@ namespace sbz {
     int nCountColors;
     CScnAnimMaterialColorKey_48 *pAnimMateColorKeys;
   };
+
+  struct CScnAnimMorphKeyFrameRef_14
+  {
+    int index;
+    int nNameLen;
+    char byte_8;
+    char byte_9;
+    char _gapA[2];
+    char *pName;
+    CScnAnimMorphKeyFrame_14 *pMorphKeyFrame;
+  };
+
+  struct CScnAnimMorphClip_44
+  {
+    int index;
+    int nMeshNameLen;
+    char *pMeshName;
+    CScnFrame_21C *pFrame;
+    int nNameLen;
+    char *pName;
+    CScnAnimMorphIndexSet_18 *pMorphIndexSet;
+    int nCountKeyFrameRefs;
+    CScnAnimMorphKeyFrameRef_14 *pMorphKeyFrameRefs;
+    int gap_24[8];
+  };
+
+
+  struct CScnAnimMorphIndexSet_18
+  {
+    int nNameLen;
+    char *pName;
+    int field_8;
+    int nCountVertices;
+    WORD *pMeshIndices;
+    WORD *pMorphIndices;
+  };
+
 
 
   struct CSceneObject

@@ -362,6 +362,141 @@ namespace sbz {
     return g_wGpuCaps_89DBB0;
   }
 
+  void __cdecl hook_XAParseMorphSection_6EEB70(CSceneObject *pScnObj, LPBYTE lpMem, DWORD *pnPos)
+  {
+    ONCELOG("[sbz] XAParseMorphSection_6EEB70\n");
+
+    int m; // [esp+0h] [ebp-24h]
+    int n; // [esp+0h] [ebp-24h]
+    CScnAnimMorphIndexSet_18 *pMorphIndexSets; // [esp+4h] [ebp-20h]
+    int ii; // [esp+8h] [ebp-1Ch]
+    size_t Size; // [esp+Ch] [ebp-18h]
+    int SizeA; // [esp+Ch] [ebp-18h]
+    size_t SizeB; // [esp+Ch] [ebp-18h]
+    size_t SizeC; // [esp+Ch] [ebp-18h]
+    int SizeD; // [esp+Ch] [ebp-18h]
+    size_t SizeE; // [esp+Ch] [ebp-18h]
+    size_t SizeF; // [esp+Ch] [ebp-18h]
+    size_t SizeG; // [esp+Ch] [ebp-18h]
+    CScnAnimMorphKeyFrame_14 *pMorphKeyFrames; // [esp+14h] [ebp-10h]
+    int i; // [esp+18h] [ebp-Ch]
+    int j; // [esp+18h] [ebp-Ch]
+    int k; // [esp+18h] [ebp-Ch]
+    CScnAnimMorphClip_44 *pMorphClip_234; // [esp+1Ch] [ebp-8h]
+    CScnAnimMorphKeyFrameRef_14 *pMorphKeyFrameRef_20; // [esp+20h] [ebp-4h]
+
+    memcpy(&pScnObj->nCountMorphIndexSets, &lpMem[*pnPos], sizeof(pScnObj->nCountMorphIndexSets));
+    *pnPos += 4;
+    pScnObj->pMorphIndexSets = (CScnAnimMorphIndexSet_18*)MemAllocate_719FA0(0x18 * pScnObj->nCountMorphIndexSets);
+    pMorphIndexSets = pScnObj->pMorphIndexSets;
+    for ( i = 0; i < pScnObj->nCountMorphIndexSets; ++i )
+    {
+      memcpy(&pMorphIndexSets->field_8, &lpMem[*pnPos], 1u);
+      memcpy(&pMorphIndexSets->nCountVertices, &lpMem[++*pnPos], sizeof(pMorphIndexSets->nCountVertices));
+      *pnPos += 4;
+      Size = 2 * pMorphIndexSets->nCountVertices;
+      pMorphIndexSets->pMeshIndices = (WORD*)MemAllocate_719FA0(Size);
+      memcpy(pMorphIndexSets->pMeshIndices, &lpMem[*pnPos], Size);
+      *pnPos += Size;
+      pMorphIndexSets->pMorphIndices = (WORD*)MemAllocate_719FA0(Size);
+      memcpy(pMorphIndexSets->pMorphIndices, &lpMem[*pnPos], Size);
+      *pnPos += Size;
+      memcpy(pMorphIndexSets, &lpMem[*pnPos], 4u);
+      *pnPos += 4;
+      SizeA = pMorphIndexSets->nNameLen;
+      pMorphIndexSets->pName = (char*)MemAllocate_719FA0(pMorphIndexSets->nNameLen);
+      memcpy(pMorphIndexSets->pName, &lpMem[*pnPos], SizeA);
+      MaskUnMaskData_6ED920((BYTE*)pMorphIndexSets->pName, SizeA);
+      *pnPos += SizeA;
+      ++pMorphIndexSets;
+    }
+    memcpy(&pScnObj->nCountMorphKeyframes, &lpMem[*pnPos], sizeof(pScnObj->nCountMorphKeyframes));
+    *pnPos += 4;
+    pScnObj->pMorphKeyFrames = (CScnAnimMorphKeyFrame_14*)MemAllocate_719FA0(0x14 * pScnObj->nCountMorphKeyframes);
+    pMorphKeyFrames = pScnObj->pMorphKeyFrames;
+    for ( j = 0; j < pScnObj->nCountMorphKeyframes; ++j )
+    {
+      memcpy(&pMorphKeyFrames->nCountVertices, &lpMem[*pnPos], sizeof(pMorphKeyFrames->nCountVertices));
+      *pnPos += 4;
+      SizeB = 0xC * pMorphKeyFrames->nCountVertices;
+      pMorphKeyFrames->pPositionList = (D3DXVECTOR3*)MemAllocate_719FA0(SizeB);
+      memcpy(pMorphKeyFrames->pPositionList, &lpMem[*pnPos], SizeB);
+      *pnPos += SizeB;
+      SizeC = 12 * pMorphKeyFrames->nCountVertices;
+      pMorphKeyFrames->pNormalList = (D3DXVECTOR3*)MemAllocate_719FA0(SizeC);
+      memcpy(pMorphKeyFrames->pNormalList, &lpMem[*pnPos], SizeC);
+      *pnPos += SizeC;
+      memcpy(pMorphKeyFrames, &lpMem[*pnPos], 4u);
+      *pnPos += 4;
+      SizeD = pMorphKeyFrames->nNameLen;
+      pMorphKeyFrames->pName = (char*)MemAllocate_719FA0(pMorphKeyFrames->nNameLen);
+      memcpy(pMorphKeyFrames->pName, &lpMem[*pnPos], SizeD);
+      MaskUnMaskData_6ED920((BYTE*)pMorphKeyFrames->pName, SizeD);
+      *pnPos += SizeD;
+      ++pMorphKeyFrames;
+    }
+    memcpy(&pScnObj->nCountMorphClips, &lpMem[*pnPos], sizeof(pScnObj->nCountMorphClips));
+    *pnPos += 4;
+    pScnObj->pMorphClips = (CScnAnimMorphClip_44*)MemAllocate_719FA0(0x44 * pScnObj->nCountMorphClips);
+    pMorphClip_234 = pScnObj->pMorphClips;
+    for ( k = 0; k < pScnObj->nCountMorphClips; ++k )
+    {
+      memcpy(&pMorphClip_234->nMeshNameLen, &lpMem[*pnPos], sizeof(pMorphClip_234->nMeshNameLen));
+      *pnPos += 4;
+      SizeE = pMorphClip_234->nMeshNameLen;
+      pMorphClip_234->pMeshName = (char*)MemAllocate_719FA0(SizeE);
+      memcpy(pMorphClip_234->pMeshName, &lpMem[*pnPos], SizeE);
+      MaskUnMaskData_6ED920((BYTE*)pMorphClip_234->pMeshName, SizeE);
+      *pnPos += SizeE;
+      pMorphClip_234->pFrame = ScnGetFrameByNameAndChildren_6F6C40(pScnObj, pMorphClip_234->pMeshName);
+      memcpy(&pMorphClip_234->nNameLen, &lpMem[*pnPos], sizeof(pMorphClip_234->nNameLen));
+      *pnPos += 4;
+      SizeF = pMorphClip_234->nNameLen;
+      pMorphClip_234->pName = (char*)MemAllocate_719FA0(SizeF);
+      memcpy(pMorphClip_234->pName, &lpMem[*pnPos], SizeF);
+      MaskUnMaskData_6ED920((BYTE*)pMorphClip_234->pName, SizeF);
+      *pnPos += SizeF;
+      for ( m = 0; m < pScnObj->nCountMorphIndexSets; ++m )
+      {
+        if ( !strcmp(pScnObj->pMorphIndexSets[m].pName, pMorphClip_234->pName) )
+        {
+          pMorphClip_234->pMorphIndexSet = &pScnObj->pMorphIndexSets[m];
+          break;
+        }
+      }
+      memcpy(&pMorphClip_234->nCountKeyFrameRefs, &lpMem[*pnPos], sizeof(pMorphClip_234->nCountKeyFrameRefs));
+      *pnPos += 4;
+      pMorphClip_234->pMorphKeyFrameRefs = (CScnAnimMorphKeyFrameRef_14*)MemAllocate_719FA0(0x14 * pMorphClip_234->nCountKeyFrameRefs);
+      pMorphKeyFrameRef_20 = pMorphClip_234->pMorphKeyFrameRefs;
+      for ( n = 0; n < pMorphClip_234->nCountKeyFrameRefs; ++n )
+      {
+        memcpy(&pMorphKeyFrameRef_20->byte_8, &lpMem[*pnPos], sizeof(pMorphKeyFrameRef_20->byte_8));
+        memcpy(pMorphKeyFrameRef_20, &lpMem[++*pnPos], 4u);
+        *pnPos += 4;
+        memcpy(&pMorphKeyFrameRef_20->byte_9, &lpMem[*pnPos], sizeof(pMorphKeyFrameRef_20->byte_9));
+        memcpy(&pMorphKeyFrameRef_20->nNameLen, &lpMem[++*pnPos], sizeof(pMorphKeyFrameRef_20->nNameLen));
+        *pnPos += 4;
+        SizeG = pMorphKeyFrameRef_20->nNameLen;
+        pMorphKeyFrameRef_20->pName = (char*)MemAllocate_719FA0(SizeG);
+        memcpy(pMorphKeyFrameRef_20->pName, &lpMem[*pnPos], SizeG);
+        MaskUnMaskData_6ED920((BYTE*)pMorphKeyFrameRef_20->pName, SizeG);
+        *pnPos += SizeG;
+        for ( ii = 0; ii < pScnObj->nCountMorphKeyframes; ++ii )
+        {
+          if ( !strcmp(pScnObj->pMorphKeyFrames[ii].pName, pMorphKeyFrameRef_20->pName) )
+          {
+            pMorphKeyFrameRef_20->pMorphKeyFrame = &pScnObj->pMorphKeyFrames[ii];
+            break;
+          }
+        }
+        ++pMorphKeyFrameRef_20;
+      }
+      memcpy(pMorphClip_234, &lpMem[*pnPos], 4u);
+      *pnPos += 4;
+      ++pMorphClip_234;
+    }
+  }
+
   void register_Anim()
 	{
 		util::Hook(0x6EBAC0, hook_ScnObj_ParseXAFromMem_6EBAC0, "hook_ScnObj_ParseXAFromMem_6EBAC0", nullptr);
@@ -371,6 +506,7 @@ namespace sbz {
     util::Hook(0x6ee580, hook_XAParseSection2_6EE580, "XAParseSection2_6EE580", nullptr);
     util::Hook(0x6ee190, hook_XAParseMaterialSection_6EE190, "XAParseMaterialSection_6EE190", nullptr);
     util::Hook(0x6ed920, hook_MaskUnMaskData_6ED920, "MaskUnMaskData_6ED920", nullptr);
+    util::Hook(0x6eeb70, hook_XAParseMorphSection_6EEB70, "XAParseMorphSection_6EEB70", nullptr);
 
   }
 }
