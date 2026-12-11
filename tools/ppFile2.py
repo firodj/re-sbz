@@ -193,7 +193,7 @@ if __name__ == '__main__':
         
         else:
             print(f"ERROR: file {ppfile} not found")
-            os.exit(1)
+            sys.exit(1)
     else:
         directory = Path(os.path.join(appdir, 'data'))  # "." means current directory
         print(directory)

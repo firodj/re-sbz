@@ -46,7 +46,9 @@ namespace sbz {
     static_assert(sizeof(CCameraNormal) == 0x26C, "CCameraNormal size mismatch");
     static_assert(sizeof(CCameraInfo) == 0x40, "CCameraInfo size mismatch");
     static_assert(sizeof(CSB_CameraNormal) == 0x2BC, "CSB_CameraNormal size mismatch");
-  
+    static_assert(sizeof(CScnMaterialAttr_44) == 0x44, "CScnMaterialAttr_44 size mismatch");
+    static_assert(sizeof(CScnFrame_21C) == 0x21C, "CScnFrame_21C size mismatch");
+    static_assert(sizeof(CScnSubMesh_11C) == 0x11C, "CScnSubMesh_11C size mismatch");
   }
 
   const std::map<ESBZScene, std::string_view>& GetSceneMap()

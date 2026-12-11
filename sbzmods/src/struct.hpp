@@ -547,13 +547,246 @@ namespace sbz {
     char field_7F;
   };
 
-  struct CScnFrame_21C;
+  struct CScnMaterialAttr_44
+  {
+    DXGI_RGBA diffuse;
+    DXGI_RGBA ambient;
+    DXGI_RGBA specular;
+    DXGI_RGBA emmisive;
+    float power;
+  };
+
+  struct CScnAnimMaterialColorKey_48
+  {
+    CScnMaterialAttr_44 attr_0;
+    int nTime_44;
+  };
+
+  struct CScnFace
+  {
+    WORD idx_0;
+    WORD idx_2;
+    WORD idx_4;
+  };
+
+ 
+
+  struct CScnBaseVertex_34
+  {
+    __int16 index;
+    char _gap2[2];
+    D3DXVECTOR3 position;
+    int weights[3];
+    char boneIndices[4];
+    D3DXVECTOR3 normal;
+    float u;
+    float v;
+  };
+
+  struct  CScnVertex_54 : public CScnBaseVertex_34
+  {
+    float flt_34;
+    float flt_38;
+    float flt_3C;
+    float flt_40;
+    int field_44;
+    int field_48;
+    char _gap4C[8];
+  };
+
+  struct D3DXVECTOR2
+  {
+    FLOAT x;
+    FLOAT y;
+  };
+
+  struct CScnSubMeshStruct_18
+  {
+    int field_0;
+    int field_4;
+    int field_8;
+    int field_C;
+    int field_10;
+    char byte_14;
+    char _gap15[3];
+  };
+
+  struct CScnMaterialTex_1C
+  {
+    int nLen_0;
+    char *name_4;
+    CStructImage_5C *pImage_8;
+    char bIsTga;
+    char _gapD[3];
+    int field_10;
+    int field_14;
+    int field_18;
+  };
+  struct CScnMaterial_134
+  {
+    int nNameLen;
+    char *pName;
+    CScnMaterialAttr_44 attr1;
+    CScnMaterialTex_1C textures1[4];
+    int field_BC;
+    CScnMaterialTex_1C textures2[4];
+    int field_130;
+  };
+  struct CScnSubMesh_11C
+  {
+    char bNonFill_0;
+    char field_1;
+    char bIsCull;
+    char nIdx_3;
+    char field_4;
+    char field_5;
+    char _gap6[2];
+    char field_8;
+    char field_9;
+    char flags_A;
+    char field_B;
+    int field_C;
+    int nMaterialIdx_10;
+    int nFacesVexCount_14;
+    CScnFace *pfacesVexIndices_18;
+    IDirect3DIndexBuffer9 *pIndexBuffer_1C;
+    CScnMaterial_134 *pMaterial_20;
+    int nVerticesCount_24;
+    IDirect3DVertexBuffer9 *pVertexBuf_28;
+    CScnVertex_54 *pVertexes_2C;
+    D3DXVECTOR2 *pVecs2_30;
+    D3DXVECTOR2 *pVecs2_34;
+    D3DXVECTOR2 *pVecs2_38;
+    char _gap3C[4];
+    float field_40[5];
+    IDirect3DVertexBuffer9 *pVertexBuf_54;
+    LPDIRECT3DTEXTURE9 pTexture_58;
+    int field_5C;
+    int field_60;
+    int field_64;
+    int field_68;
+    LPDIRECT3DTEXTURE9 pTexture_6C;
+    LPDIRECT3DTEXTURE9 pTexture_70;
+    LPDIRECT3DCUBETEXTURE9 pCubeTexture_74;
+    float flt_78;
+    CScnSubMeshStruct_18 objs_18_7C[4];
+    float floats_DC[16];
+  };
+
+  typedef D3DMATRIX D3DXMATRIX;
+
+  struct CScnBone_50
+  {
+    int nLen_0;
+    char *name_4;
+    int index;
+    D3DXMATRIX mat4x4;
+    D3DXMATRIX *pMat4x4_4C;
+  };
+
+  struct CScnFrame_21C
+  {
+    int nNameLen;
+    char *pName;
+    int nChildCount;
+    CScnFrame_21C *pFirstChild;
+    CScnFrame_21C *pParent;
+    D3DMATRIX mat4x4_14;
+    D3DMATRIX localMat4x4_54;
+    D3DMATRIX mat4x4_94;
+    D3DMATRIX invMat4x4_D4;
+    D3DMATRIX worldMat4x4_114;
+    int nMatCombineMode_154;
+    char nMatOps_158;
+    char bForceAlphaQueue_159;
+    char _gap15A[2];
+    int _gap15C[3];
+    int nSubMeshCount;
+    D3DXVECTOR3 bounds[2];
+    CScnSubMesh_11C *pSubMeshes;
+    __int16 nCountVertexDups;
+    char _gap18A[2];
+    int nMode_18C;                        ///< 0x141C
+    ///< 0x111C
+    ///< 0x112
+    ///< 0x412
+    int field_190;
+    CScnVertex_54 *pVertexes_194;
+    BYTE meshNumVec2PerVex;
+    char _gap199[3];
+    int nCountBones_19C;
+    CScnBone_50 *pBones_1A0;
+    float fAlpha_1A4;
+    int nFillMode_1A8;
+    BYTE byte_1AC;
+    BYTE byte_1AD;
+    char _gap1AE[2];
+    BYTE byFxIdx_1B0;
+    BYTE field_1B1;
+    char _gap1B2;
+    char byte_1B3;
+    char _gap1B4;
+    char byte_1B5;
+    char _gap1B6[2];
+    char byte_1B8;
+    char _gap1B9[3];
+    CSceneObject *pScbObj_1BC;
+    char nSubMeshFunNo_1C0;
+    char field_1C1;
+    char field_1C2;
+    char _gap1C3;
+    int dwFlags_1C4;
+    char bSkipMatCalc_1C8;
+    char bSita_1C9;
+    char dwTreeFlags_1CA;
+    char _gap1CB;
+    int _gap1CC[3];
+    float fColorAlpha_1D8;
+    int _gap1DC[13];
+    char bCheckFrameAlpha_210;
+    char _gap211[7];
+    char field_218;
+    char _gap219[3];
+  };
+
+
   struct CScnAnimMorphIndexSet_18;
   struct CScnAnimMorphKeyFrame_14;
   struct CScnAnimMorphClip_44;
-  struct CScnMaterial_134;
-  struct CScnMaterialSect_58;
-  struct CScnXASection2_38;
+
+  struct CScnMaterialSect_58; // forward decl.
+
+  struct CScnXASection2Block_8
+  {
+    int field_0;
+    BYTE byte_4;
+    char _gap5[3];
+  };
+
+  struct CScnXASection2_38
+  {
+    int field_0;
+    int nLen_4;
+    char *name_8;
+    CScnFrame_21C *pScnFrame_C;
+    char field_10;
+    char field_11;
+    char _gap12[2];
+    int field_14;
+    char field_18;
+    char field_19;
+    char _gap1A[2];
+    int nSize_1C;
+    CScnXASection2Block_8 *pBlocks_20;
+    int field_24;
+    int field_28;
+    char field_2C;
+    char field_2D;
+    char _gap2E[2];
+    int field_30;
+    int field_34;
+  };
+
   struct CScnXASection4_10;
   struct CScnAnimTrack_19;
   struct CScnSub_S90;
@@ -663,6 +896,16 @@ namespace sbz {
     char gap394[20];
     char field_3A8;
     char gap3A9[7];
+  };
+
+  struct CScnMaterialSect_58
+  {
+    int nNameLen;
+    char *szName;
+    CScnMaterial_134 *pMaterial;
+    CScnMaterialAttr_44 materialAttr;
+    int nCountColors;
+    CScnAnimMaterialColorKey_48 *pAnimMateColorKeys;
   };
 
 

@@ -157,6 +157,8 @@ namespace sbz {
       int nFadeInMs,
       int nFadeOutMs)
   {
+    ONCELOG("[sbz] InitScene_4951A0\n");
+
     // 1. Validate arguments.
     if (nStackOp > 2)
       return 0;

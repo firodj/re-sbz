@@ -171,6 +171,7 @@
     <ClCompile Include="simplewebp.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="src\anim.cpp" />
     <ClCompile Include="src\sb_LogoScene.cpp" />
     <ClCompile Include="src\pack.cpp" />
     <ClCompile Include="src\scene.cpp" />
