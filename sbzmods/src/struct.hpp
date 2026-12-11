@@ -787,7 +787,20 @@ namespace sbz {
     int field_34;
   };
 
-  struct CScnXASection4_10;
+
+  struct CScnXASection4Item_AC
+  {
+    int field_0[26];
+    char field_68[64];
+    int field_A8;
+  };
+  struct CScnXASection4_10
+  {
+    int nCount_0;
+    CScnXASection4Item_AC *pItems_4;
+    char _gap8[8];
+  };
+
   struct CScnAnimTrack_19;
   struct CScnSub_S90;
   struct CScnSubObject_F4;

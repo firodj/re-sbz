@@ -497,6 +497,40 @@ namespace sbz {
     }
   }
 
+  int __cdecl hook_XAParseSection4_6F0380(CSceneObject *scnObj, LPBYTE lpMem, DWORD *pnPos)
+  {
+    ONCELOG("[sbz] XAParseSection4_6F0380\n");
+
+    int j; // [esp+0h] [ebp-14h]
+    CScnXASection4_10 *pSection4_v5; // [esp+8h] [ebp-Ch]
+    int i; // [esp+Ch] [ebp-8h]
+    CScnXASection4Item_AC *pItem_4; // [esp+10h] [ebp-4h]
+
+    memcpy(&scnObj->nCountSection4_320, &lpMem[*pnPos], sizeof(scnObj->nCountSection4_320));
+    *pnPos += 4;
+    scnObj->pSections4_324 = (CScnXASection4_10*)MemAllocate_719FA0(0x10 * scnObj->nCountSection4_320);
+    pSection4_v5 = scnObj->pSections4_324;
+    for ( i = 0; i < scnObj->nCountSection4_320; ++i )
+    {
+      memcpy(pSection4_v5, &lpMem[*pnPos], 4u);
+      *pnPos += 4;
+      pSection4_v5->pItems_4 = (CScnXASection4Item_AC*)MemAllocate_719FA0(0xAC * pSection4_v5->nCount_0);
+      pItem_4 = pSection4_v5->pItems_4;
+      for ( j = 0; j < pSection4_v5->nCount_0; ++j )
+      {
+        memcpy(pItem_4, &lpMem[*pnPos], 0x68u);
+        *pnPos += 104;
+        memcpy(&pItem_4->field_A8, &lpMem[*pnPos], sizeof(pItem_4->field_A8));
+        *pnPos += 4;
+        memcpy(pItem_4->field_68, &lpMem[*pnPos], sizeof(pItem_4->field_68));
+        *pnPos += 64;
+        ++pItem_4;
+      }
+      ++pSection4_v5;
+    }
+    return 1;
+  }
+
   void register_Anim()
 	{
 		util::Hook(0x6EBAC0, hook_ScnObj_ParseXAFromMem_6EBAC0, "hook_ScnObj_ParseXAFromMem_6EBAC0", nullptr);
@@ -507,6 +541,7 @@ namespace sbz {
     util::Hook(0x6ee190, hook_XAParseMaterialSection_6EE190, "XAParseMaterialSection_6EE190", nullptr);
     util::Hook(0x6ed920, hook_MaskUnMaskData_6ED920, "MaskUnMaskData_6ED920", nullptr);
     util::Hook(0x6eeb70, hook_XAParseMorphSection_6EEB70, "XAParseMorphSection_6EEB70", nullptr);
+    util::Hook(0x6f0380, hook_XAParseSection4_6F0380, "XAParseSection4_6F0380", nullptr);
 
   }
 }
