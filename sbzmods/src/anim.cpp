@@ -86,13 +86,21 @@ namespace sbz {
 
   void (__cdecl *MaskUnMaskData_6ED920)(BYTE *pMem, unsigned int nSize)
     = reinterpret_cast<void (__cdecl*)(BYTE *pMem, unsigned int nSize)>(0x6ed920);
+  void (__cdecl *AssignAnimTrackFrame_6F6B50)(CSceneObject *pScnObj)
+    = reinterpret_cast<void (__cdecl*)(CSceneObject *pScnObj)>(0x6f6b50);
+  bool (__cdecl *ListActiveFrames_6AC250)(CScnFrameLister_2004 *scnFrameLister_a1, CSceneObject *scnObj, bool bCheck, int nFxIdx)
+    = reinterpret_cast<bool (__cdecl*)(CScnFrameLister_2004 *scnFrameLister_a1, CSceneObject *scnObj, bool bCheck, int nFxIdx)>(0x6ac250);
+  bool (__cdecl *ListFilteredFrames_6AC0F0)(CScnFrameLister_2004 *subAnim2004, CScnFrame_21C *scnFrame, BOOL bCheck, int nFxIdx, bool (__cdecl *cb)(CScnFrameLister_2004 *, CScnFrame_21C *, BOOL, int))
+    = reinterpret_cast<bool (__cdecl*)(CScnFrameLister_2004 *subAnim2004, CScnFrame_21C *scnFrame, BOOL bCheck, int nFxIdx, bool (__cdecl *cb)(CScnFrameLister_2004 *, CScnFrame_21C *, BOOL, int))>(0x6ac0f0);
+ 
+  bool (__cdecl *ScnObjCallback_6AC2D0)(CScnFrameLister_2004 *a1, CScnFrame_21C *scnFrame, BOOL bCheck, int nFxIdx)
+    = reinterpret_cast<bool (__cdecl*)(CScnFrameLister_2004 *a1, CScnFrame_21C *scnFrame, BOOL bCheck, int nFxIdx)>(0x6ac2d0);
+
   // --- Extracted function ----------------------------------------------------
-
-
 
   void __cdecl hook_MaskUnMaskData_6ED920(BYTE *pMem, unsigned int nSize)
   {
-    ONCELOG("[sbz] MaskUnMaskData_6ED920\n");
+    ONCELOG("[SBZ:HOOK] MaskUnMaskData_6ED920\n");
 
     unsigned int i; // [esp+8h] [ebp-4h]
 
@@ -105,7 +113,7 @@ namespace sbz {
 
   void __cdecl hook_ScnObj_ParseXAFromMem_6EBAC0(CSceneObject* pScnObj, BYTE* lpMem, char bReadFlags)
   {
-    ONCELOG("[sbz] ScnObj_ParseXAFromMem_6EBAC0\n");
+    ONCELOG("[SBZ:HOOK] ScnObj_ParseXAFromMem_6EBAC0\n");
 
     char bFlag1;             // gate: material section "has" byte present
     char bFlag3;             // gate: morph section "has" byte present
@@ -203,7 +211,7 @@ namespace sbz {
 
   void __cdecl hook_XAParseMaterialSection_6EE190(CSceneObject *pScnObj, LPBYTE lpMem, DWORD *pnPos)
   {
-    ONCELOG("[sbz] XAParseMaterialSection_6EE190\n");
+    ONCELOG("[SBZ:HOOK] XAParseMaterialSection_6EE190\n");
     CScnMaterialSect_58 *pMaterialSect_314; // [esp+0h] [ebp-18h]
     int j; // [esp+4h] [ebp-14h]
     int k; // [esp+4h] [ebp-14h]
@@ -254,7 +262,7 @@ namespace sbz {
 
   void __cdecl hook_XAParseSection2_6EE580(CSceneObject *pScnObj, LPBYTE lpData, DWORD *pnPos)
   {
-    ONCELOG("[sbz] XAParseSection2_6EE580\n");
+    ONCELOG("[SBZ:HOOK] XAParseSection2_6EE580\n");
 
     int j; // [esp+8h] [ebp-14h]
     CScnXASection2_38 *pSection2_31C; // [esp+Ch] [ebp-10h]
@@ -308,7 +316,7 @@ namespace sbz {
 
   CScnFrame_21C *__cdecl hook_ScnGetFrameByNameAndChildren_6F6C40(CSceneObject *pScnObj, char *szName)
   {
-    ONCELOG("[sbz] ScnGetFrameByNameAndChildren_6F6C40\n");
+    ONCELOG("[SBZ:HOOK] ScnGetFrameByNameAndChildren_6F6C40\n");
  
     CScnFrame_21C *pFrame; // [esp+0h] [ebp-10h]
     CScnFrame_21C *pScnFrame_218; // [esp+4h] [ebp-Ch]
@@ -333,7 +341,7 @@ namespace sbz {
 
   CScnFrame_21C *__cdecl hook_ScnGetSubFrameNameAndChildren_6F6CD0(CScnFrame_21C *pScnFrame, char *szName)
   {
-    ONCELOG("[sbz] ScnGetSubFrameNameAndChildren_6F6CD0\n");
+    ONCELOG("[SBZ:HOOK] ScnGetSubFrameNameAndChildren_6F6CD0\n");
 
     CScnFrame_21C *pFrame; // [esp+0h] [ebp-Ch]
     CScnFrame_21C *pFirstChild; // [esp+4h] [ebp-8h]
@@ -355,7 +363,7 @@ namespace sbz {
   WORD &g_wGpuCaps_89DBB0 = *(WORD *)0x89DBB0; // WRITABLE
   WORD __cdecl hook_GetGpuCaps_6AC230(WORD *pwOutGpuCaps)
   {
-    ONCELOG("[sbz] GetGpuCaps_6AC230\n");
+    ONCELOG("[SBZ:HOOK] GetGpuCaps_6AC230\n");
 
     if ( pwOutGpuCaps )
       *pwOutGpuCaps = g_wGpuCaps_89DBB0;
@@ -364,7 +372,7 @@ namespace sbz {
 
   void __cdecl hook_XAParseMorphSection_6EEB70(CSceneObject *pScnObj, LPBYTE lpMem, DWORD *pnPos)
   {
-    ONCELOG("[sbz] XAParseMorphSection_6EEB70\n");
+    ONCELOG("[SBZ:HOOK] XAParseMorphSection_6EEB70\n");
 
     int m; // [esp+0h] [ebp-24h]
     int n; // [esp+0h] [ebp-24h]
@@ -499,7 +507,7 @@ namespace sbz {
 
   int __cdecl hook_XAParseSection4_6F0380(CSceneObject *scnObj, LPBYTE lpMem, DWORD *pnPos)
   {
-    ONCELOG("[sbz] XAParseSection4_6F0380\n");
+    ONCELOG("[SBZ:HOOK] XAParseSection4_6F0380\n");
 
     int j; // [esp+0h] [ebp-14h]
     CScnXASection4_10 *pSection4_v5; // [esp+8h] [ebp-Ch]
@@ -531,6 +539,195 @@ namespace sbz {
     return 1;
   }
 
+  void __cdecl hook_XAParseAnimation_6EDEA0(CSceneObject *pScnObj, LPBYTE lpMem, DWORD *pnPos)
+  {
+    ONCELOG("[SBZ:HOOK] XAParseAnimation_6EDEA0\n");
+   
+    int j; // [esp+0h] [ebp-14h]
+    int nNumClips_v5; // [esp+4h] [ebp-10h]
+    CScnAnimAnimationClip_70 *pAnimClip_v6; // [esp+8h] [ebp-Ch]
+    int i; // [esp+10h] [ebp-4h]
+
+    pAnimClip_v6 = pScnObj->scnAnimClipz_39C.arrAnimClips_39C;
+    if ( pScnObj->nXAFormat_1C99C > 2u )
+      nNumClips_v5 = 1024;
+    else
+      nNumClips_v5 = 512;
+    for ( i = 0; i < nNumClips_v5; ++i )
+    {
+      memcpy(pAnimClip_v6, &lpMem[*pnPos], 64u);
+      MaskUnMaskData_6ED920((BYTE*)pAnimClip_v6, 0x40u);
+      *pnPos += 64;
+      memcpy(&pAnimClip_v6->speed_40, &lpMem[*pnPos], sizeof(pAnimClip_v6->speed_40));
+      *pnPos += 4;
+      memcpy(&pAnimClip_v6->field_44, &lpMem[*pnPos], sizeof(pAnimClip_v6->field_44));
+      *pnPos += 4;
+      memcpy(&pAnimClip_v6->start_48, &lpMem[*pnPos], sizeof(pAnimClip_v6->start_48));
+      *pnPos += 4;
+      memcpy(&pAnimClip_v6->end_4C, &lpMem[*pnPos], sizeof(pAnimClip_v6->end_4C));
+      *pnPos += 4;
+      memcpy(&pAnimClip_v6->field_50, &lpMem[*pnPos], sizeof(pAnimClip_v6->field_50));
+      memcpy(&pAnimClip_v6->field_52, &lpMem[++*pnPos], sizeof(pAnimClip_v6->field_52));
+      memcpy(&pAnimClip_v6->field_53, &lpMem[++*pnPos], sizeof(pAnimClip_v6->field_53));
+      memcpy(&pAnimClip_v6->next_54, &lpMem[++*pnPos], sizeof(pAnimClip_v6->next_54));
+      *pnPos += 4;
+      memcpy(&pAnimClip_v6->field_58, &lpMem[*pnPos], sizeof(pAnimClip_v6->field_58));
+      memcpy(&pAnimClip_v6->field_5C, &lpMem[++*pnPos], sizeof(pAnimClip_v6->field_5C));
+      *pnPos += 4;
+      for ( j = 0; j < 16; ++j )
+      {
+        memcpy(&pAnimClip_v6->char_60[j], &lpMem[*pnPos], sizeof(pAnimClip_v6->char_60[j]));
+        ++*pnPos;
+      }
+      ++pAnimClip_v6;
+    }
+  }
+
+  bool __cdecl hook_XAParseTrack_6EBD90(CSceneObject *pScnObj, LPBYTE lpMem, DWORD *pnPos)
+  {
+    ONCELOG("[SBZ:HOOK] XAParseTrack_6EBD90\n");
+    
+    CScnAnimKeyFrame_34 *pAnimKetframes_34; // eax
+    CScnAnimTrack_18 *pAnimTrack_v18; // [esp+0h] [ebp-18h]
+    size_t Size; // [esp+4h] [ebp-14h]
+    int i; // [esp+14h] [ebp-4h]
+
+    memcpy(&pScnObj->nCountTracks_32C, &lpMem[*pnPos], sizeof(pScnObj->nCountTracks_32C));
+    *pnPos += 4;
+    pAnimTrack_v18 = (CScnAnimTrack_18*)MemAllocate_719FA0(0x18 * pScnObj->nCountTracks_32C);
+    pScnObj->pAnimationTracks_330 = pAnimTrack_v18;
+    for ( i = 0; i < pScnObj->nCountTracks_32C; ++i )
+    {
+      memcpy(pAnimTrack_v18, &lpMem[*pnPos], 4u);
+      *pnPos += 4;
+      pAnimTrack_v18->pName = (char*)MemAllocate_719FA0(pAnimTrack_v18->nNameLen);
+      Size = pAnimTrack_v18->nNameLen;
+      memcpy(pAnimTrack_v18->pName, &lpMem[*pnPos], pAnimTrack_v18->nNameLen);
+      MaskUnMaskData_6ED920((BYTE*)pAnimTrack_v18->pName, Size);
+      *pnPos += Size;
+      memcpy(&pAnimTrack_v18->nCountKeyframes, &lpMem[*pnPos], sizeof(pAnimTrack_v18->nCountKeyframes));
+      *pnPos += 4;
+      memcpy(&pAnimTrack_v18->bMatrixKeys_C, &lpMem[*pnPos], sizeof(pAnimTrack_v18->bMatrixKeys_C));
+      *pnPos += 4;
+      pAnimKetframes_34 = (CScnAnimKeyFrame_34*)MemAllocate_719FA0(0x34 * pAnimTrack_v18->nCountKeyframes);
+      pAnimTrack_v18->pAnimKeyframes = pAnimKetframes_34;
+      memcpy(pAnimKetframes_34, &lpMem[*pnPos], 0x34 * pAnimTrack_v18->nCountKeyframes);
+      *pnPos += 0x34 * pAnimTrack_v18->nCountKeyframes;
+      ++pAnimTrack_v18;
+    }
+    AssignAnimTrackFrame_6F6B50(pScnObj);
+    return 1;
+  }
+
+  void __cdecl hook_AssignAnimTrackFrame_6F6B50(CSceneObject *pScnObj)
+  {
+    ONCELOG("[SBZ:HOOK] AssignAnimTrackFrame_6F6B50\n");
+   
+
+    CScnAnimTrack_18 *pTrack_330; // [esp+0h] [ebp-8h]
+    int i; // [esp+4h] [ebp-4h]
+
+    if ( pScnObj && pScnObj->nCountTracks_32C && pScnObj->pAnimationTracks_330 )
+    {
+      pTrack_330 = pScnObj->pAnimationTracks_330;
+      for ( i = 0; i < pScnObj->nCountTracks_32C; ++i )
+      {
+        pTrack_330->pFrame = ScnGetFrameByNameAndChildren_6F6C40(pScnObj, pTrack_330->pName);
+        ++pTrack_330;
+      }
+    }
+  }
+
+  void __cdecl hook_ListFrames_6B4270(CSceneObject *pScnObj)
+  {
+    ONCELOG("[SBZ:HOOK] ListFrames_6B4270\n");
+   
+    CScnFrameLister_2004 scnSubAnim; // [esp+0h] [ebp-2008h] BYREF
+
+    memset(&scnSubAnim, 0, sizeof(scnSubAnim));
+    ListActiveFrames_6AC250(&scnSubAnim, pScnObj, 0, 3);
+    if ( scnSubAnim.nSize )
+    {
+      pScnObj->nCountArrFrames = 0;
+      pScnObj->pArrFrames = (CScnFrame_21C*)MemAllocate_719FA0(4 * scnSubAnim.nSize);
+      if ( pScnObj->pArrFrames )
+      {
+        pScnObj->nCountArrFrames = scnSubAnim.nSize;
+        memset(pScnObj->pArrFrames, 0, 4 * scnSubAnim.nSize);
+        memcpy(pScnObj->pArrFrames, scnSubAnim.arrPtrFrames, 4 * scnSubAnim.nSize);
+      }
+    }
+  }
+ 
+  bool __cdecl hook_ListActiveFrames_6AC250(
+    CScnFrameLister_2004 *scnFrameLister_a1,
+    CSceneObject *scnObj,
+    bool bCheck,
+    int nFxIdx)
+  {
+    ONCELOG("[SBZ:HOOK] ListActiveFrames_6AC250\n");
+   
+    if ( !scnObj->bRenderable_1C9A8 )
+      return 1;
+    if (bCheck) {
+      if (0.0 == scnObj->fAlpha_1C420)
+        return 1;
+      if (scnObj->byte_214)
+        return 1;
+    }
+    ListFilteredFrames_6AC0F0(scnFrameLister_a1, scnObj->pScnFrame_218, bCheck, nFxIdx, ScnObjCallback_6AC2D0);
+    return 1;
+  }
+
+  bool __cdecl hook_ListFilteredFrames_6AC0F0(
+    CScnFrameLister_2004 *subAnim2004,
+    CScnFrame_21C *scnFrame,
+    BOOL bCheck,
+    int nFxIdx,
+    bool (__cdecl *cb)(CScnFrameLister_2004 *, CScnFrame_21C *, BOOL, int))
+  {
+    ONCELOG("[SBZ:HOOK] ListFilteredFrames_6AC0F0\n");
+   
+    int i; // [esp+0h] [ebp-Ch]
+
+    if ( !scnFrame )
+      return 0;
+    if ( cb(subAnim2004, scnFrame, bCheck, nFxIdx) && subAnim2004 )
+      subAnim2004->arrPtrFrames[subAnim2004->nSize++] = scnFrame;
+    for ( i = 0; i < scnFrame->nChildCount; ++i )
+      ListFilteredFrames_6AC0F0(subAnim2004, &scnFrame->pFirstChild[i], bCheck, nFxIdx, cb);
+    return 1;
+  }
+
+  bool __cdecl hook_ScnObjCallback_6AC2D0(CScnFrameLister_2004 *a1, CScnFrame_21C *scnFrame, BOOL bCheck, int nFxIdx)
+  {
+    ONCELOG("[SBZ:HOOK] ScnObjCallback_6AC2D0\n");
+   
+
+    int i; // [esp+0h] [ebp-24h]
+    CScnSubMesh_11C *scnSubMesh; // [esp+10h] [ebp-14h]
+    bool bHasSubMesh; // [esp+1Fh] [ebp-5h]
+
+    if ( nFxIdx > -1 && scnFrame->byFxIdx_1B0 != nFxIdx )
+      return 0;
+    if ( !bCheck )
+      return 1;
+    if ( scnFrame->byte_1AC )
+      return 0;
+    if ( scnFrame->fAlpha_1A4 == 0.0 )
+      return 0;
+    bHasSubMesh = scnFrame->nSubMeshCount != 0;
+    for ( i = 0; i < scnFrame->nSubMeshCount; ++i )
+    {
+      scnSubMesh = &scnFrame->pSubMeshes[i];
+      if ( (scnSubMesh->bNonFill_0 & 1) != 0 )
+        return 0;
+      if ( scnSubMesh->pMaterial_20->attr1.diffuse.a == 0.0 )
+        return 0;
+    }
+    return bHasSubMesh;
+  }
+
   void register_Anim()
 	{
 		util::Hook(0x6EBAC0, hook_ScnObj_ParseXAFromMem_6EBAC0, "hook_ScnObj_ParseXAFromMem_6EBAC0", nullptr);
@@ -542,6 +739,13 @@ namespace sbz {
     util::Hook(0x6ed920, hook_MaskUnMaskData_6ED920, "MaskUnMaskData_6ED920", nullptr);
     util::Hook(0x6eeb70, hook_XAParseMorphSection_6EEB70, "XAParseMorphSection_6EEB70", nullptr);
     util::Hook(0x6f0380, hook_XAParseSection4_6F0380, "XAParseSection4_6F0380", nullptr);
+    util::Hook(0x6edea0, hook_XAParseAnimation_6EDEA0, "XAParseAnimation_6EDEA0", nullptr);
+    util::Hook(0x6ebd90, hook_XAParseTrack_6EBD90, "XAParseTrack_6EBD90", nullptr);
+    util::Hook(0x6f6b50, hook_AssignAnimTrackFrame_6F6B50, "AssignAnimTrackFrame_6F6B50", nullptr);
+    util::Hook(0x6b4270, hook_ListFrames_6B4270, "ListFrames_6B4270", nullptr);
+    util::Hook(0x6ac250, hook_ListActiveFrames_6AC250, "ListActiveFrames_6AC250", nullptr);
+    util::Hook(0x6ac0f0, hook_ListFilteredFrames_6AC0F0, "ListFilteredFrames_6AC0F0", nullptr);
+    util::Hook(0x6ac2d0, hook_ScnObjCallback_6AC2D0, "ScnObjCallback_6AC2D0", nullptr);
 
   }
 }

@@ -801,7 +801,7 @@ namespace sbz {
     char _gap8[8];
   };
 
-  struct CScnAnimTrack_19;
+  struct CScnAnimTrack_18;
   struct CScnSub_S90;
   struct CScnSubObject_F4;
   struct CNeckStruct_18;
@@ -920,6 +920,38 @@ namespace sbz {
     D3DXVECTOR3 *pNormalList;
   };
 
+  struct D3DXQUATERNION
+  {
+    FLOAT x;
+    FLOAT y;
+    FLOAT z;
+    FLOAT w;
+  };
+
+  struct CScnAnimKeyFrame_34
+  {
+    int index;
+    D3DXQUATERNION rotation;
+    char bytes_14[8];
+    D3DXVECTOR3 translation;
+    D3DXVECTOR3 scaling;
+  };
+
+  struct CScnFrameLister_2004
+  {
+    int nSize;
+    CScnFrame_21C *arrPtrFrames[2048];
+  };
+
+  struct CScnAnimTrack_18
+  {
+    int nNameLen;
+    char *pName;
+    int nCountKeyframes;
+    int bMatrixKeys_C;
+    CScnAnimKeyFrame_34 *pAnimKeyframes;
+    CScnFrame_21C *pFrame;
+  };
 
   struct CScnMaterialSect_58
   {
@@ -1042,7 +1074,7 @@ namespace sbz {
     CScnXASection4_10 *pSections4_324;
     int _gap328;
     int nCountTracks_32C;
-    CScnAnimTrack_19 *pAnimationTracks_330;
+    CScnAnimTrack_18 *pAnimationTracks_330;
     int field_334;
     void *ptr_338;
     int field_33C;

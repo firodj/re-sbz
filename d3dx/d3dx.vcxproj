@@ -126,7 +126,7 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="dxu\**\*.cpp" />
+    <ClCompile Include="dxu\d3dx.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dxu\d3dx.hpp" />

@@ -86,8 +86,8 @@ def print_hook_name(func):
         func_name = f"{func_name}_{suffix}"
     
     print(f"hook_{orig_func_name}")
-    print(f"ONCELOG(\"[HNH:SUB] {func_name}\\n\");")
-    print(f"hnh_Hook({start_ea:#06x}, hook_{orig_func_name}, \"{func_name}\");")
+    print(f"ONCELOG(\"[_] {func_name}\\n\");")
+    print(f"util::Hook({start_ea:#06x}, hook_{orig_func_name}, \"{func_name}\", nullptr);")
     
     type_result = get_tif.get_c_type(start_ea)
 
